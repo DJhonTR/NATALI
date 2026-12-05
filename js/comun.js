@@ -8,34 +8,21 @@
         document.body.prepend(aurora);
     }
 
-    // 2. Corazones flotantes (optimizado para no saturar móviles)
+    // 2. Corazones flotantes de fondo desactivados para máximo rendimiento
     const container = document.getElementById('hearts-container');
-    const heartSymbols = ['💖', '💕', '💗', '💓', '🌸', '✨'];
     const isMobile = window.innerWidth < 640;
-
-    window.romanticSymbols = heartSymbols;
-
+    window.romanticSymbols = ['💖', '💕', '💗', '💓', '🌸', '✨'];
     window.createFloatingHeart = function (customSymbols) {
-        if (!container) return;
-        const pool = customSymbols || window.romanticSymbols;
+        if (!container || !customSymbols) return;
         const heart = document.createElement('div');
         heart.className = 'floating-heart';
-        heart.innerText = pool[Math.floor(Math.random() * pool.length)];
+        heart.innerText = customSymbols[Math.floor(Math.random() * customSymbols.length)];
         heart.style.left = (Math.random() * 94 + 3) + 'vw';
         heart.style.animationDuration = (Math.random() * 4 + 6.5) + 's';
         heart.style.fontSize = (Math.random() * 12 + (isMobile ? 13 : 16)) + 'px';
         container.appendChild(heart);
         setTimeout(() => heart.remove(), 11000);
     };
-
-    if (container) {
-        const intervalMs = isMobile ? 950 : 650;
-        const initialCount = isMobile ? 5 : 8;
-        setInterval(() => window.createFloatingHeart(), intervalMs);
-        for (let i = 0; i < initialCount; i++) {
-            setTimeout(() => window.createFloatingHeart(), i * 180);
-        }
-    }
 
     // 3. Efecto sutil de corazones al tocar/hacer clic en zonas libres
     const tapEmojis = ['💖', '✨', '💕', '🌸'];
