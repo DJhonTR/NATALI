@@ -1,352 +1,217 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <link rel="icon" href="../imagenes/LogoTienda.png" type="image/png">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        playfair: ['"Playfair Display"', 'serif'],
-                        montserrat: ['"Montserrat"', 'sans-serif'],
-                        script: ['"Dancing Script"', 'cursive']
-                    },
-                    colors: {
-                        brand: {
-                            pink: '#ec4899',
-                            rose: '#f472b6',
-                            dark: '#be185d',
-                            cream: '#fce7f3'
-                        }
-                    },
-                    animation: {
-                        'float': 'float 6s ease-in-out infinite',
-                        'heartbeat': 'heartbeat 1.5s ease-in-out infinite',
-                        'fade-in': 'fadeIn 1.5s ease-out forwards',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-15px)' },
-                        },
-                        heartbeat: {
-                            '0%, 100%': { transform: 'scale(1)' },
-                            '25%': { transform: 'scale(1.1)' },
-                            '50%': { transform: 'scale(1)' },
-                            '75%': { transform: 'scale(1.1)' },
-                        },
-                        fadeIn: {
-                            '0%': { opacity: '0', transform: 'translateY(20px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500&family=Dancing+Script:wght@600;700&display=swap"
-        rel="stylesheet">
-    <title>Para el amor de mi vida</title>
-
-    <style>
-        * {
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-
-        body {
-            font-family: 'Montserrat', sans-serif;
-        }
-
-        h1,
-        h2,
-        h3,
-        .font-playfair {
-            font-family: 'Playfair Display', serif;
-        }
-
-        .font-script {
-            font-family: 'Dancing Script', cursive;
-        }
-
-        .glass-panel {
-            background: rgba(17, 24, 39, 0.5);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(236, 72, 153, 0.4);
-            box-shadow: 0 8px 32px rgba(236, 72, 153, 0.15);
-        }
-
-        /* Polaroid styling dark mode */
-        .polaroid {
-            background: #1f2937;
-            padding: 12px 12px 40px 12px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-            transition: all 0.4s ease;
-            position: relative;
-            border: 1px solid rgba(236, 72, 153, 0.2);
-        }
-
-        .polaroid:hover {
-            transform: scale(1.05) translateY(-5px);
-            box-shadow: 0 15px 35px rgba(236, 72, 153, 0.3);
-            border-color: rgba(236, 72, 153, 0.6);
-            z-index: 10;
-        }
-
-        .polaroid img {
-            width: 100%;
-            height: 280px;
-            object-fit: cover;
-            border-radius: 4px;
-        }
-
-        .polaroid::after {
-            content: "Nuestro momento";
-            position: absolute;
-            bottom: 12px;
-            left: 0;
-            width: 100%;
-            text-align: center;
-            font-family: 'Dancing Script', cursive;
-            font-size: 1.4rem;
-            color: #f472b6;
-        }
-
-        .polaroid.p-alt::after {
-            content: "Para siempre";
-        }
-
-        .polaroid:nth-child(even) {
-            transform: rotate(3deg);
-        }
-
-        .polaroid:nth-child(odd) {
-            transform: rotate(-3deg);
-        }
-
-        .polaroid:nth-child(even):hover,
-        .polaroid:nth-child(odd):hover {
-            transform: scale(1.05) rotate(0deg);
-        }
-
-        /* Heart floating bg */
-        .hearts-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        }
-
-        .floating-heart {
-            position: absolute;
-            color: #ec4899;
-            opacity: 0;
-            animation: floatUp linear forwards;
-        }
-
-        @keyframes floatUp {
-            0% {
-                transform: translateY(110vh) scale(0.5) rotate(0deg);
-                opacity: 0.5;
-            }
-
-            50% {
-                opacity: 0.3;
-            }
-
-            100% {
-                transform: translateY(-10vh) scale(1.2) rotate(45deg);
-                opacity: 0;
-            }
-        }
-
-        /* Typewriter cursor styling */
-        .typing::after {
-            content: '|';
-            animation: blink 1s step-end infinite;
-            color: #f472b6;
-        }
-
-        @keyframes blink {
-            50% {
-                opacity: 0;
-            }
-        }
-    </style>
+    <script src="../js/tailwind-config.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/estilos.css">
+    <title>Para el amor de mi vida - Nosotros</title>
 </head>
 
-<body
-    class="bg-gradient-to-br from-gray-900 via-black to-gray-900 text-gray-200 min-h-screen relative overflow-x-hidden selection:bg-brand-pink selection:text-white">
+<body class="text-gray-200 min-h-screen relative overflow-x-hidden selection:bg-brand-pink selection:text-white pb-12">
 
     <div class="hearts-container" id="hearts-container"></div>
 
-    <header
-        class="sticky top-0 z-50 transition-all duration-300 bg-gray-900/80 backdrop-blur-md shadow-lg border-b border-brand-pink/30 shadow-brand-pink/10">
-        <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
-            <div class="flex flex-col sm:flex-row justify-between items-center py-3 sm:py-0 sm:h-20 gap-3 sm:gap-0">
+    <header class="sticky top-0 z-50 transition-all duration-300 bg-gray-950/80 backdrop-blur-lg shadow-lg border-b border-brand-pink/30 shadow-brand-pink/10">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row justify-between items-center py-2.5 sm:py-0 sm:h-20 gap-2 sm:gap-0">
                 <a href="../index.html" class="flex items-center group">
-                    <img src="../imagenes/NATALI_LOGO.png" alt="Logo"
-                        class="h-10 sm:h-12 w-auto transform transition-transform duration-500 group-hover:scale-105"
-                        loading="lazy">
+                    <img src="../imagenes/NATALI_LOGO.png" alt="Logo Natali" class="h-9 sm:h-12 w-auto transform transition-transform duration-500 group-hover:scale-105">
                 </a>
                 <nav class="w-full sm:w-auto overflow-x-auto no-scrollbar">
-                    <ul
-                        class="flex justify-center gap-4 sm:gap-8 font-playfair font-semibold text-gray-300 text-[14px] sm:text-lg tracking-wide px-2 py-1">
-                        <li><a class="relative py-1 sm:py-2 whitespace-nowrap transition-colors hover:text-brand-rose after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-rose after:transition-all after:duration-300 hover:after:w-full"
-                                href="musica.html">Música</a></li>
-                        <li><a class="relative py-1 sm:py-2 whitespace-nowrap transition-colors hover:text-brand-rose after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-rose after:transition-all after:duration-300 hover:after:w-full"
-                                href="fotos.html">Fotos</a></li>
-                        <li><a class="relative py-1 sm:py-2 whitespace-nowrap text-brand-rose after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-brand-rose"
-                                href="nosotros.html">Nosotros</a></li>
-                        <li><a class="relative py-1 sm:py-2 whitespace-nowrap transition-colors hover:text-brand-rose after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-rose after:transition-all after:duration-300 hover:after:w-full"
-                                href="video.html">Videos</a></li>
+                    <ul class="flex justify-center gap-2 sm:gap-6 font-playfair font-semibold text-gray-300 text-[13px] sm:text-base tracking-wide px-1 py-0.5">
+                        <li><a class="inline-flex items-center px-3 py-1.5 rounded-full whitespace-nowrap transition-colors hover:text-brand-rose hover:bg-white/5" href="../index.html">Inicio</a></li>
+                        <li><a class="inline-flex items-center px-3 py-1.5 rounded-full whitespace-nowrap transition-colors hover:text-brand-rose hover:bg-white/5" href="musica.html">Música</a></li>
+                        <li><a class="inline-flex items-center px-3 py-1.5 rounded-full whitespace-nowrap transition-colors hover:text-brand-rose hover:bg-white/5" href="fotos.html">Fotos</a></li>
+                        <li><a class="inline-flex items-center px-3 py-1.5 rounded-full whitespace-nowrap bg-brand-pink/20 text-brand-rose border border-brand-pink/40" href="nosotros.html">Nosotros</a></li>
+                        <li><a class="inline-flex items-center px-3 py-1.5 rounded-full whitespace-nowrap transition-colors hover:text-brand-rose hover:bg-white/5" href="video.html">Videos</a></li>
                     </ul>
                 </nav>
             </div>
         </div>
     </header>
 
-    <main class="relative z-10 max-w-5xl mx-auto px-4 py-12 sm:py-20 flex flex-col items-center gap-20">
+    <main class="relative z-10 max-w-4xl mx-auto px-4 pt-6 pb-12 sm:py-12 flex flex-col items-center gap-12 sm:gap-16">
 
-        <!-- Hero & Secret Letter Section -->
-        <div class="w-full flex justify-center opacity-0 animate-fade-in" style="animation-delay: 0.2s;">
-            <div class="glass-panel text-center p-10 sm:p-14 rounded-[2rem] max-w-3xl w-full relative group">
-                <div
-                    class="absolute -top-6 -left-6 text-brand-pink opacity-50 text-6xl rotate-[-15deg] transition-transform duration-700 group-hover:rotate-[-5deg] group-hover:scale-110">
-                    ✨</div>
-                <div
-                    class="absolute -bottom-6 -right-6 text-brand-rose opacity-50 text-5xl rotate-[15deg] transition-transform duration-700 group-hover:rotate-[25deg] group-hover:scale-110 animate-float">
-                    💝</div>
+        <!-- Hero & Carta Secreta -->
+        <section class="w-full opacity-0 animate-fade-in" style="animation-delay: 0.1s;">
+            <div class="glass-panel text-center p-6 sm:p-12 rounded-3xl w-full relative group">
+                <div class="absolute -top-3 -left-2 sm:-top-5 sm:-left-5 text-3xl sm:text-5xl opacity-60 rotate-[-15deg] select-none">✨</div>
+                <div class="absolute -bottom-3 -right-2 sm:-bottom-5 sm:-right-5 text-3xl sm:text-5xl opacity-60 rotate-[15deg] animate-float select-none">💝</div>
 
-                <h1
-                    class="text-4xl sm:text-6xl font-playfair font-bold text-transparent bg-clip-text bg-gradient-to-r from-brand-rose via-brand-pink to-brand-dark drop-shadow-[0_0_15px_rgba(236,72,153,0.3)] mb-4 tracking-wide">
-                    Para Mi Amor</h1>
-                <h2 class="text-3xl sm:text-4xl font-script text-gray-300 mb-8">Nuestra pequeña historia</h2>
+                <h1 class="text-3xl sm:text-5xl md:text-6xl font-playfair font-bold text-transparent bg-clip-text bg-gradient-to-r from-brand-rose via-brand-pink to-brand-dark drop-shadow-[0_0_15px_rgba(236,72,153,0.3)] mb-2 tracking-wide">
+                    Para Mi Amor
+                </h1>
+                <h2 class="text-2xl sm:text-4xl font-script text-gray-300 mb-6">Nuestra pequeña historia</h2>
 
-                <p id="typed-text"
-                    class="text-lg sm:text-xl font-medium text-gray-200 min-h-[60px] leading-relaxed typing mx-auto max-w-2xl">
-                </p>
+                <p id="typed-text" class="text-base sm:text-xl font-medium text-gray-200 min-h-[44px] leading-relaxed typing mx-auto max-w-2xl"></p>
 
-                <!-- Expanded Letter Document -->
-                <div class="mt-4 overflow-hidden relative transition-all duration-1000 ease-in-out max-h-0 opacity-0 transform translate-y-4"
-                    id="carta-secreta">
-                    <div
-                        class="bg-gray-800/80 backdrop-blur-md p-8 sm:p-12 rounded-xl border border-brand-pink/50 shadow-[0_8px_30px_rgba(236,72,153,0.1)] text-left relative mt-6 before:content-[''] before:absolute before:inset-2 before:border before:border-brand-pink/20 before:rounded-lg">
-                        <div
-                            class="absolute -top-5 left-1/2 -translate-x-1/2 bg-brand-pink text-white p-2 rounded-full shadow-[0_0_15px_rgba(236,72,153,0.5)] animate-pulse">
-                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                                <path
-                                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                <!-- Carta Expandible -->
+                <div class="mt-4 overflow-hidden relative transition-all duration-1000 ease-in-out max-h-0 opacity-0 transform translate-y-4" id="carta-secreta">
+                    <div class="bg-gray-900/85 backdrop-blur-md p-5 sm:p-10 rounded-2xl border border-brand-pink/50 shadow-[0_8px_30px_rgba(236,72,153,0.15)] text-left relative mt-6">
+                        <div class="w-10 h-10 -mt-10 mx-auto mb-3 bg-brand-pink text-white rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(236,72,153,0.6)] animate-pulse">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
                             </svg>
                         </div>
-                        <div class="font-script text-4xl text-brand-rose mb-6 text-center mt-4">Mi Niña Hermosa,</div>
-                        <p class="mb-5 leading-relaxed text-lg text-gray-300">Eres la persona que más amo en esta vida,
-                            la razón por la que sonrío sin darme cuenta, incluso en los días más grises. Desde que te
-                            conocí, mi mundo se llenó de luz, de vida y de colores que no sabía que existían.</p>
-                        <p class="leading-relaxed text-lg text-gray-300 mb-6">Gracias por cada momento, por tu
-                            paciencia, tu ternura, y por existir en mi mismo tiempo. Te prometo cuidarte, valorarte y
-                            amarte cada día un poquito más (si es que eso es posible). Eres y siempre serás mi más
-                            bonita coincidencia.</p>
-                        <div class="text-right font-script text-3xl text-brand-rose mt-4">Te amo con todo mi corazón. 💕
-                        </div>
+                        <div class="font-script text-3xl sm:text-4xl text-brand-rose mb-4 text-center">Mi Niña Hermosa,</div>
+                        <p class="mb-4 leading-relaxed text-sm sm:text-lg text-gray-300">
+                            Eres la persona que más amo en esta vida, la razón por la que sonrío sin darme cuenta, incluso en los días más grises. Desde que te conocí, mi mundo se llenó de luz, de vida y de colores que no sabía que existían.
+                        </p>
+                        <p class="leading-relaxed text-sm sm:text-lg text-gray-300 mb-5">
+                            Gracias por cada momento, por tu paciencia, tu ternura, y por existir en mi mismo tiempo. Te prometo cuidarte, valorarte y amarte cada día un poquito más (si es que eso es posible). Eres y siempre serás mi más bonita coincidencia.
+                        </p>
+                        <div class="text-right font-script text-2xl sm:text-3xl text-brand-rose">Te amo con todo mi corazón. 💕</div>
                     </div>
                 </div>
 
-                <button id="btn-carta" onclick="abrirCarta()"
-                    class="mt-8 sm:mt-10 relative inline-flex items-center justify-center w-full sm:w-auto px-6 sm:px-10 py-3 sm:py-4 font-montserrat font-semibold text-white transition-all duration-300 bg-brand-pink rounded-full shadow-[0_0_20px_rgba(236,72,153,0.4)] hover:bg-brand-rose hover:shadow-[0_0_30px_rgba(244,114,182,0.6)] hover:-translate-y-1 overflow-hidden group">
-                    <span
-                        class="absolute w-0 h-0 transition-all duration-500 ease-out bg-white rounded-full group-hover:w-[150%] group-hover:h-56 opacity-20"></span>
-                    <span class="relative flex items-center gap-3 text-base sm:text-lg tracking-wide">
+                <button id="btn-carta" type="button" onclick="abrirCarta()" class="mt-6 sm:mt-8 relative inline-flex items-center justify-center w-full sm:w-auto px-7 py-3.5 font-montserrat font-semibold text-white transition-all duration-300 bg-gradient-to-r from-brand-pink to-brand-dark rounded-full shadow-[0_0_20px_rgba(236,72,153,0.45)] hover:shadow-[0_0_30px_rgba(244,114,182,0.65)] active:scale-95">
+                    <span class="relative flex items-center gap-2.5 text-sm sm:text-base tracking-wide">
                         Abrir Carta Secreta
-                        <svg class="w-5 h-5 sm:w-6 sm:h-6 animate-heartbeat" fill="currentColor" viewBox="0 0 24 24">
-                            <path
-                                d="M22 4.25a2.25 2.25 0 00-2.25-2.25H4.25A2.25 2.25 0 002 4.25v15.5A2.25 2.25 0 004.25 22h15.5A2.25 2.25 0 0022 19.75V4.25zm-2.25 0v2.79L12 13.91 4.25 7.04V4.25h15.5zM4.25 19.75v-9.98l7.15 6.32a.9.9 0 001.2 0l7.15-6.32v9.98H4.25z" />
+                        <svg class="w-5 h-5 animate-heartbeat" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M22 4.25a2.25 2.25 0 00-2.25-2.25H4.25A2.25 2.25 0 002 4.25v15.5A2.25 2.25 0 004.25 22h15.5A2.25 2.25 0 0022 19.75V4.25zm-2.25 0v2.79L12 13.91 4.25 7.04V4.25h15.5zM4.25 19.75v-9.98l7.15 6.32a.9.9 0 001.2 0l7.15-6.32v9.98H4.25z" />
                         </svg>
                     </span>
                 </button>
             </div>
-        </div>
+        </section>
 
-        <!-- Lyrics Section -->
-        <section class="w-full opacity-0 animate-fade-in" style="animation-delay: 0.4s;">
-            <div class="glass-panel text-center p-8 rounded-[2rem] max-w-2xl w-full mx-auto relative group">
-                <h3
-                    class="text-3xl font-playfair font-bold text-transparent bg-clip-text bg-gradient-to-r from-brand-rose via-brand-pink to-brand-dark mb-4">
-                    Canción Sorpresa</h3>
-                <p class="text-gray-300 text-sm mb-4 font-montserrat font-light">Tiiii amuuuuuu <3 </p>
-                        <audio id="love-song" class="w-full mb-6 max-w-md mx-auto h-10 outline-none" controls>
-                            <!-- REEMPLAZA EL SRC CON LA RUTA DE TU CANCION -->
-                            <source src="../Musica/Cantares.mp3" type="audio/mpeg">
-                            Tu navegador no soporta el elemento de audio.
-                        </audio>
-                        <div
-                            class="min-h-[80px] flex items-center justify-center p-2 rounded-lg bg-gray-900/30 border border-brand-pink/20">
-                            <p id="lyrics-display"
-                                class="text-2xl sm:text-3xl font-script text-brand-rose transition-opacity duration-500 text-center drop-shadow-[0_0_10px_rgba(236,72,153,0.4)]">
-                                Dale play a la canción...
-                            </p>
-                        </div>
+        <!-- Canción Sorpresa con Vinilo Spotify y Letra Sincronizada -->
+        <section class="w-full reveal">
+            <div class="glass-panel p-5 sm:p-8 rounded-3xl max-w-2xl w-full mx-auto">
+                <div class="flex items-center gap-4 mb-5">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden flex-shrink-0 border-2 border-brand-pink/50 bg-black shadow-[0_0_20px_rgba(236,72,153,0.3)]">
+                        <img id="song-vinyl" src="../imagenes/vinilo-spotify.jpg" alt="Vinilo" class="w-full h-full object-cover scale-[1.22] vinyl-disc">
+                    </div>
+                    <div class="flex-1 min-w-0 text-left">
+                        <span class="text-[10px] uppercase tracking-widest text-brand-pink font-semibold">Canción Sorpresa</span>
+                        <h3 class="text-xl sm:text-2xl font-playfair font-bold text-white truncate">Cantares</h3>
+                        <p class="text-xs sm:text-sm text-brand-rose">Tiiii amuuuuuu &lt;3</p>
+                    </div>
+                    <button id="song-play-btn" type="button" aria-label="Reproducir canción sorpresa" class="w-12 h-12 rounded-full bg-gradient-to-r from-brand-pink to-brand-dark text-white flex items-center justify-center flex-shrink-0 shadow-[0_0_18px_rgba(236,72,153,0.5)] active:scale-95 transition-transform">
+                        <svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-2.5 mb-5">
+                    <span id="song-cur" class="text-[11px] text-gray-400 tabular-nums w-9 text-right">0:00</span>
+                    <input id="song-seek" type="range" min="0" max="100" value="0" step="0.1" class="spotify-range flex-1" aria-label="Progreso">
+                    <span id="song-dur" class="text-[11px] text-gray-400 tabular-nums w-9">--:--</span>
+                </div>
+
+                <audio id="love-song" preload="metadata">
+                    <source src="../Musica/Cantares.mp3" type="audio/mpeg">
+                </audio>
+
+                <!-- Display de letras estilo Spotify -->
+                <div class="min-h-[115px] flex flex-col items-center justify-center p-4 rounded-2xl bg-gray-950/70 border border-brand-pink/25 text-center gap-2">
+                    <p id="lyrics-display" class="text-xl sm:text-3xl font-script text-brand-rose transition-opacity duration-300 drop-shadow-[0_0_10px_rgba(236,72,153,0.5)]">
+                        Dale play a la canción... 🎵
+                    </p>
+                    <p id="lyrics-next" class="text-xs sm:text-sm text-gray-500 font-light italic transition-opacity duration-300"></p>
+                </div>
             </div>
         </section>
 
-        <!-- Polaroid Photos Section -->
-        <section class="w-full opacity-0 animate-fade-in pb-16" style="animation-delay: 0.6s;">
-            <div class="text-center mb-16 relative">
-                <h3
-                    class="text-4xl font-playfair font-bold text-transparent bg-clip-text bg-gradient-to-r from-brand-rose via-brand-pink to-brand-dark inline-block relative px-6 z-10 bg-gray-900">
-                    Nuestros Recuerdos</h3>
-                <div class="absolute top-1/2 left-0 w-full h-px bg-brand-pink/30 -z-10"></div>
-                <div class="flex justify-center mt-4">
-                    <svg class="text-brand-pink w-8 h-8 animate-float" fill="currentColor" viewBox="0 0 24 24">
-                        <path
-                            d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-                    </svg>
-                </div>
+        <!-- Línea de Tiempo: Nuestra Historia -->
+        <section class="w-full reveal">
+            <div class="text-center mb-8">
+                <h3 class="text-3xl sm:text-4xl font-playfair font-bold text-transparent bg-clip-text bg-gradient-to-r from-brand-rose via-brand-pink to-brand-dark">
+                    Nuestra Línea de Tiempo
+                </h3>
+                <p class="text-xs sm:text-sm text-gray-400 mt-1">Cada capítulo que nos trajo hasta aquí</p>
             </div>
 
-            <div
-                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-16 max-w-4xl mx-auto px-4 place-items-center">
-                <div class="polaroid w-full max-w-sm group">
-                    <div class="overflow-hidden mb-2 rounded-sm cursor-crosshair">
-                        <img src="../nosotros/N1.jpg" alt="Recuerdo de nosotros 1"
-                            class="transition-transform duration-700 group-hover:scale-110" loading="lazy">
-                    </div>
+            <div class="relative pl-6 sm:pl-8 border-l-2 border-brand-pink/40 space-y-6 max-w-2xl mx-auto">
+                <div class="relative glass-panel rounded-2xl p-4 sm:p-5">
+                    <span class="absolute -left-[33px] sm:-left-[41px] top-5 w-4 h-4 rounded-full bg-brand-pink ring-4 ring-gray-950 shadow-[0_0_12px_rgba(236,72,153,0.9)]"></span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-brand-rose">19 de Julio, 2021</span>
+                    <h4 class="font-playfair font-bold text-white text-lg mt-0.5">El comienzo de todo 💕</h4>
+                    <p class="text-xs sm:text-sm text-gray-300 mt-1.5 leading-relaxed">Desde que éramos mejores amigos y no me atrevía a decirte lo que sentía, hasta el día en que decidimos empezar esta historia juntos.</p>
                 </div>
-                <div class="polaroid p-alt w-full max-w-sm group">
-                    <div class="overflow-hidden mb-2 rounded-sm cursor-crosshair">
-                        <img src="../nosotros/N2.jpg" alt="Recuerdo de nosotros 2"
-                            class="transition-transform duration-700 group-hover:scale-110" loading="lazy">
-                    </div>
+
+                <div class="relative glass-panel rounded-2xl p-4 sm:p-5">
+                    <span class="absolute -left-[33px] sm:-left-[41px] top-5 w-4 h-4 rounded-full bg-brand-pink ring-4 ring-gray-950 shadow-[0_0_12px_rgba(236,72,153,0.9)]"></span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-brand-rose">Nuestras aventuras</span>
+                    <h4 class="font-playfair font-bold text-white text-lg mt-0.5">Salidas nocturnas y paseos 🌙</h4>
+                    <p class="text-xs sm:text-sm text-gray-300 mt-1.5 leading-relaxed">Las escapadas, caminar por los cerros sin importar el frío, y sentir que el mundo se detenía cuando estábamos solo tú y yo.</p>
                 </div>
+
+                <div class="relative glass-panel rounded-2xl p-4 sm:p-5">
+                    <span class="absolute -left-[33px] sm:-left-[41px] top-5 w-4 h-4 rounded-full bg-brand-pink ring-4 ring-gray-950 shadow-[0_0_12px_rgba(236,72,153,0.9)]"></span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-brand-rose">Más fuertes juntos</span>
+                    <h4 class="font-playfair font-bold text-white text-lg mt-0.5">Superando todo por amor 🌱</h4>
+                    <p class="text-xs sm:text-sm text-gray-300 mt-1.5 leading-relaxed">Aprendimos a mejorar cada día, a entendernos y a confirmar que no importa cuánto tiempo pase, siempre te vuelvo a elegir.</p>
+                </div>
+
+                <div class="relative glass-panel rounded-2xl p-4 sm:p-5">
+                    <span class="absolute -left-[33px] sm:-left-[41px] top-5 w-4 h-4 rounded-full bg-brand-rose ring-4 ring-gray-950 shadow-[0_0_14px_rgba(244,114,182,1)] animate-pulse"></span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-brand-rose">Nuestro futuro</span>
+                    <h4 class="font-playfair font-bold text-white text-lg mt-0.5">Por toda la vida 💍</h4>
+                    <p class="text-xs sm:text-sm text-gray-300 mt-1.5 leading-relaxed">Seguir cumpliendo nuestros sueños juntos, viajar, crecer y hacer realidad cada plan que imaginamos desde pequeños.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Metas Juntos (Checklist interactivo) -->
+        <section class="w-full glass-panel rounded-3xl p-5 sm:p-8 reveal">
+            <div class="text-center mb-6">
+                <h3 class="text-2xl sm:text-3xl font-playfair font-bold text-transparent bg-clip-text bg-gradient-to-r from-brand-rose to-brand-pink">
+                    Nuestros Sueños Juntos ✨
+                </h3>
+                <p class="text-xs sm:text-sm text-gray-400 mt-1">Toca para marcar los que ya vayamos cumpliendo</p>
+            </div>
+            <div id="goals-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </section>
+
+        <!-- Polaroid Photos Section -->
+        <section class="w-full reveal pb-6">
+            <div class="text-center mb-10 relative">
+                <h3 class="text-3xl sm:text-4xl font-playfair font-bold text-transparent bg-clip-text bg-gradient-to-r from-brand-rose via-brand-pink to-brand-dark">
+                    Nuestros Recuerdos
+                </h3>
+                <p class="text-xs sm:text-sm text-gray-400 mt-1">Toca una foto para ampliarla</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-12 max-w-3xl mx-auto place-items-center">
+                <button type="button" data-caption="Nuestro momento 💕" data-src="../nosotros/N1.jpg" class="polaroid-trigger polaroid w-full max-w-xs sm:max-w-sm text-left cursor-pointer" data-caption-text="Nuestro momento">
+                    <div class="overflow-hidden rounded">
+                        <img src="../nosotros/N1.jpg" alt="Recuerdo de nosotros 1" loading="lazy">
+                    </div>
+                </button>
+                <button type="button" data-caption="Para siempre 💖" data-src="../nosotros/N2.jpg" class="polaroid-trigger polaroid w-full max-w-xs sm:max-w-sm text-left cursor-pointer" data-caption-text="Para siempre">
+                    <div class="overflow-hidden rounded">
+                        <img src="../nosotros/N2.jpg" alt="Recuerdo de nosotros 2" loading="lazy">
+                    </div>
+                </button>
             </div>
         </section>
 
     </main>
 
-    <footer
-        class="text-center py-10 mt-10 border-t border-brand-pink/30 bg-gray-900/60 backdrop-blur-md relative z-10 shadow-[0_-4px_15px_rgba(0,0,0,0.5)]">
-        <p class="font-playfair font-medium text-brand-pink text-lg mb-1">Hecho con todo el amor del mundo para ti</p>
-        <p class="text-gray-400 font-light text-sm tracking-widest uppercase">Mi vida entera.</p>
+    <!-- Lightbox simple para las Polaroids -->
+    <div id="polaroid-modal" class="fixed inset-0 z-[100] bg-black/90 backdrop-blur-md flex flex-col items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+        <button id="pm-close" type="button" aria-label="Cerrar" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 text-white text-lg flex items-center justify-center hover:bg-brand-pink">✕</button>
+        <img id="pm-img" src="" alt="Recuerdo" class="max-h-[75vh] max-w-full rounded-2xl shadow-[0_0_35px_rgba(236,72,153,0.35)] object-contain">
+        <p id="pm-caption" class="font-script text-3xl text-brand-rose mt-4"></p>
+    </div>
+
+    <footer class="text-center py-8 sm:py-10 mt-10 border-t border-brand-pink/30 bg-gray-950/70 backdrop-blur-md relative z-10 shadow-[0_-4px_15px_rgba(0,0,0,0.5)] px-4">
+        <p class="font-playfair font-medium text-brand-pink text-base sm:text-lg mb-1">Hecho con todo el amor del mundo para ti</p>
+        <p class="text-gray-400 font-light text-xs sm:text-sm tracking-widest uppercase">Mi vida entera.</p>
     </footer>
 
+    <script src="../js/comun.js"></script>
     <script>
+        // Ajuste de caption de polaroids
+        document.querySelectorAll('.polaroid').forEach(p => {
+            p.setAttribute('data-caption', p.dataset.captionText || 'Nuestro momento');
+        });
+
+        // 1. Typewriter
         const textToType = "Mi amor, tan solo quería decirte esto... ❤️";
         const typingElement = document.getElementById('typed-text');
         let textIndex = 0;
@@ -355,56 +220,45 @@
             if (textIndex < textToType.length) {
                 typingElement.innerHTML += textToType.charAt(textIndex);
                 textIndex++;
-                setTimeout(typeWriter, 70);
+                setTimeout(typeWriter, 65);
             } else {
-                setTimeout(() => {
-                    typingElement.classList.remove('typing');
-                }, 1500);
+                setTimeout(() => typingElement.classList.remove('typing'), 1400);
             }
         }
+        setTimeout(typeWriter, 700);
 
-        setTimeout(typeWriter, 1000);
-
+        // 2. Abrir carta secreta
         function abrirCarta() {
             const carta = document.getElementById('carta-secreta');
             const btn = document.getElementById('btn-carta');
-
             carta.classList.remove('max-h-0', 'opacity-0', 'translate-y-4');
-            carta.classList.add('max-h-[800px]', 'opacity-100', 'translate-y-0');
-
-            btn.style.transform = 'translateY(25px) scale(0.95)';
+            carta.classList.add('max-h-[1200px]', 'opacity-100', 'translate-y-0');
+            btn.style.transform = 'translateY(16px) scale(0.95)';
             btn.style.opacity = '0';
             btn.style.pointerEvents = 'none';
-            setTimeout(() => {
-                btn.style.display = 'none';
-            }, 500);
+            setTimeout(() => { btn.style.display = 'none'; }, 450);
         }
 
-        const container = document.getElementById('hearts-container');
-        const heartSymbols = ['💖', '💕', '💗', '💓', '🌸', '✨'];
-
-        function createHeart() {
-            const heart = document.createElement('div');
-            heart.classList.add('floating-heart');
-            heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
-            heart.style.left = Math.random() * 100 + 'vw';
-            heart.style.animationDuration = Math.random() * 5 + 6 + 's';
-            heart.style.fontSize = Math.random() * 15 + 15 + 'px';
-            container.appendChild(heart);
-            setTimeout(() => heart.remove(), 12000);
-        }
-
-        setInterval(createHeart, 600);
-        for (let i = 0; i < 8; i++) {
-            setTimeout(createHeart, i * 150);
-        }
-
-        // Lyrics Sync Logic
+        // 3. Reproductor Canción Sorpresa + Letra sincronizada sin parpadeo
         const audio = document.getElementById('love-song');
+        const playBtn = document.getElementById('song-play-btn');
+        const songVinyl = document.getElementById('song-vinyl');
+        const songSeek = document.getElementById('song-seek');
+        const songCur = document.getElementById('song-cur');
+        const songDur = document.getElementById('song-dur');
         const lyricsDisplay = document.getElementById('lyrics-display');
+        const lyricsNext = document.getElementById('lyrics-next');
 
-        // Define tus letras aquí con el tiempo en segundos en que deben aparecer
-        // Ejemplo de canción en portugués. Solo tienes que añadir el segundo y la línea.
+        const PLAY_ICON = '<svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+        const PAUSE_ICON = '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+
+        function fmt(sec) {
+            if (!isFinite(sec)) return '0:00';
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
         const lyrics = [
             { time: 0, text: "........." },
             { time: 18, text: "El invierno pasó y la lluvia cesó" },
@@ -415,61 +269,147 @@
             { time: 49, text: "Bésame con cada beso tuyo" },
             { time: 55, text: "Yo soy de mi amado" },
             { time: 58, text: "Y mi amado es mío" },
-            { time: 60 + 2, text: "Por noches mi corazón te esperó" },
+            { time: 62, text: "Por noches mi corazón te esperó" },
             { time: 70, text: "Vuelve mi amor" },
-            { time: 60 + 21, text: "¿Quién es esta que viene como el amanecer?" },
-            { time: 60 + 29, text: "Una de tus miradas me dominó" },
-            { time: 60 + 36, text: "Déjame ver tu lindo rostro" },
+            { time: 81, text: "¿Quién es esta que viene como el amanecer?" },
+            { time: 89, text: "Una de tus miradas me dominó" },
+            { time: 96, text: "Déjame ver tu lindo rostro" },
             { time: 100, text: "Escuchar tu voz" },
             { time: 104, text: "Cuán bello es su amor" },
-            { time: 60 + 48, text: "Mejor que el vino más puro que hay" },
-            { time: 60 + 53, text: "Bésame con cada beso tuyo" },
-            { time: 60 + 59, text: "Tu eres mi amada" },
-            { time: 60 + 62, text: "Y mi amor es tuyo" },
-            { time: 120 + 6, text: "Por noches mi corazón te esperó" },
-            { time: 120 + 14, text: "Vuelve mi amor" },
-            { time: 120 + 25, text: "Ponme como un sello en tu corazón" },
-            { time: 120 + 30, text: "Para que no haya más distancia entre nosotros" },
-            { time: 120 + 39, text: "Y las muchas aguas no pueden ahogar el amor" },
-            { time: 120 + 50, text: "Tu eres mi amada" },
-            { time: 120 + 54, text: "Y mi amado es mío" },
-            { time: 120 + 58, text: "Por noches mi corazón te esperó" },
-            { time: 180 + 5, text: "Regresa mi amor" },
-            { time: 180 + 23, text: "Yo soy de mi amado" },
-            { time: 180 + 25, text: "Y mi amada es mía" },
-            { time: 180 + 30, text: "Por noches mi corazón te esperó" },
-            { time: 180 + 37, text: "Vuelve mi amor" },
-            { time: 180 + 42, text: "Regresa amor mío" },
-            { time: 180 + 46, text: "A quien mi alma amó" },
-            { time: 180 + 54, text: "Vuelve mi amor" }
-
+            { time: 108, text: "Mejor que el vino más puro que hay" },
+            { time: 113, text: "Bésame con cada beso tuyo" },
+            { time: 119, text: "Tú eres mi amada" },
+            { time: 122, text: "Y mi amor es tuyo" },
+            { time: 126, text: "Por noches mi corazón te esperó" },
+            { time: 134, text: "Vuelve mi amor" },
+            { time: 145, text: "Ponme como un sello en tu corazón" },
+            { time: 150, text: "Para que no haya más distancia entre nosotros" },
+            { time: 159, text: "Y las muchas aguas no pueden ahogar el amor" },
+            { time: 170, text: "Tú eres mi amada" },
+            { time: 174, text: "Y mi amado es mío" },
+            { time: 178, text: "Por noches mi corazón te esperó" },
+            { time: 185, text: "Regresa mi amor" },
+            { time: 203, text: "Yo soy de mi amado" },
+            { time: 205, text: "Y mi amada es mía" },
+            { time: 210, text: "Por noches mi corazón te esperó" },
+            { time: 217, text: "Vuelve mi amor" },
+            { time: 222, text: "Regresa amor mío" },
+            { time: 226, text: "A quien mi alma amó" },
+            { time: 234, text: "Vuelve mi amor" }
         ];
 
-        if (audio && lyricsDisplay) {
-            audio.addEventListener('timeupdate', () => {
-                const currentTime = audio.currentTime;
+        let lastLyricIdx = -1;
 
-                // Encontrar la letra correspondiente al tiempo actual
-                let currentLyric = lyrics[0].text;
-                for (let i = 0; i < lyrics.length; i++) {
-                    if (currentTime >= lyrics[i].time) {
-                        currentLyric = lyrics[i].text;
-                    } else {
-                        break;
-                    }
-                }
+        playBtn.addEventListener('click', () => {
+            if (audio.paused) audio.play();
+            else audio.pause();
+        });
 
-                // Si la letra cambia, hacemos un efecto de fade
-                if (lyricsDisplay.innerText !== currentLyric) {
-                    lyricsDisplay.style.opacity = '0';
-                    setTimeout(() => {
-                        lyricsDisplay.innerText = currentLyric;
-                        lyricsDisplay.style.opacity = '1';
-                    }, 500); // Mitad del tiempo de la transición css
-                }
+        audio.addEventListener('play', () => {
+            playBtn.innerHTML = PAUSE_ICON;
+            songVinyl.classList.add('vinyl-spinning');
+        });
+        audio.addEventListener('pause', () => {
+            playBtn.innerHTML = PLAY_ICON;
+            songVinyl.classList.remove('vinyl-spinning');
+        });
+        audio.addEventListener('loadedmetadata', () => {
+            songDur.innerText = fmt(audio.duration);
+        });
+
+        songSeek.addEventListener('input', () => {
+            if (isFinite(audio.duration)) {
+                audio.currentTime = (songSeek.value / 100) * audio.duration;
+            }
+        });
+
+        audio.addEventListener('timeupdate', () => {
+            if (isFinite(audio.duration)) {
+                songSeek.value = (audio.currentTime / audio.duration) * 100;
+                songCur.innerText = fmt(audio.currentTime);
+                songDur.innerText = fmt(audio.duration);
+            }
+
+            let idx = 0;
+            for (let i = 0; i < lyrics.length; i++) {
+                if (audio.currentTime >= lyrics[i].time) idx = i;
+                else break;
+            }
+
+            if (idx !== lastLyricIdx) {
+                lastLyricIdx = idx;
+                lyricsDisplay.style.opacity = '0';
+                lyricsNext.style.opacity = '0';
+                setTimeout(() => {
+                    lyricsDisplay.innerText = lyrics[idx].text;
+                    lyricsNext.innerText = lyrics[idx + 1] ? lyrics[idx + 1].text : '';
+                    lyricsDisplay.style.opacity = '1';
+                    lyricsNext.style.opacity = '1';
+                }, 180);
+            }
+        });
+
+        // 4. Metas Juntos (localStorage)
+        const goals = [
+            { id: 'viaje', icon: '✈️', text: 'Hacer nuestro primer gran viaje juntos' },
+            { id: 'casita', icon: '🏡', text: 'Tener nuestro propio hogar lleno de paz' },
+            { id: 'mascotas', icon: '🐾', text: 'Adoptar animalitos y cuidarlos juntos' },
+            { id: 'profesionales', icon: '🎓', text: 'Verte cumplir todas tus metas profesionales' },
+            { id: 'aniversarios', icon: '🥂', text: 'Celebrar muchísimos aniversarios más' },
+            { id: 'casarnos', icon: '💍', text: 'Cumplir la promesa de estar por siempre' }
+        ];
+        const GOALS_KEY = 'natali_metas_v1';
+
+        function getCheckedGoals() {
+            try { return JSON.parse(localStorage.getItem(GOALS_KEY)) || []; }
+            catch { return []; }
+        }
+
+        function renderGoals() {
+            const checked = getCheckedGoals();
+            const grid = document.getElementById('goals-grid');
+            grid.innerHTML = goals.map(g => {
+                const done = checked.includes(g.id);
+                return `
+                    <button type="button" data-goal="${g.id}" class="goal-item flex items-center gap-3 p-3.5 rounded-2xl border text-left transition-all active:scale-95 ${done ? 'bg-brand-pink/20 border-brand-pink text-white' : 'bg-gray-950/60 border-white/10 text-gray-300 hover:border-brand-pink/50'}">
+                        <span class="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold ${done ? 'bg-brand-pink text-white' : 'border border-brand-pink/50 text-brand-rose'}">
+                            ${done ? '✓' : g.icon}
+                        </span>
+                        <span class="text-xs sm:text-sm font-medium leading-snug ${done ? 'line-through decoration-brand-rose/70' : ''}">${g.text}</span>
+                    </button>
+                `;
+            }).join('');
+
+            grid.querySelectorAll('.goal-item').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const current = getCheckedGoals();
+                    const id = btn.dataset.goal;
+                    const updated = current.includes(id) ? current.filter(x => x !== id) : [...current, id];
+                    localStorage.setItem(GOALS_KEY, JSON.stringify(updated));
+                    renderGoals();
+                });
             });
         }
+        renderGoals();
+
+        // 5. Lightbox para Polaroids
+        const pm = document.getElementById('polaroid-modal');
+        const pmImg = document.getElementById('pm-img');
+        const pmCap = document.getElementById('pm-caption');
+
+        document.querySelectorAll('.polaroid-trigger').forEach(btn => {
+            btn.addEventListener('click', () => {
+                pmImg.src = btn.dataset.src;
+                pmCap.innerText = btn.dataset.caption;
+                pm.classList.remove('opacity-0', 'pointer-events-none');
+            });
+        });
+
+        function closePolaroid() {
+            pm.classList.add('opacity-0', 'pointer-events-none');
+        }
+        document.getElementById('pm-close').addEventListener('click', closePolaroid);
+        pm.addEventListener('click', (e) => { if (e.target === pm) closePolaroid(); });
     </script>
 </body>
-
 </html>

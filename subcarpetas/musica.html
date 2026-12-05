@@ -2,458 +2,504 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <link rel="icon" href="../imagenes/LogoTienda.png" type="image/png">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        playfair: ['"Playfair Display"', 'serif'],
-                        montserrat: ['"Montserrat"', 'sans-serif'],
-                        script: ['"Dancing Script"', 'cursive']
-                    },
-                    colors: {
-                        brand: {
-                            pink: '#ec4899',
-                            rose: '#f472b6',
-                            dark: '#be185d',
-                            cream: '#fce7f3'
-                        }
-                    },
-                    animation: {
-                        'float': 'float 6s ease-in-out infinite',
-                        'heartbeat': 'heartbeat 1.5s ease-in-out infinite',
-                        'fade-in': 'fadeIn 1.5s ease-out forwards',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-15px)' },
-                        },
-                        heartbeat: {
-                            '0%, 100%': { transform: 'scale(1)' },
-                            '25%': { transform: 'scale(1.1)' },
-                            '50%': { transform: 'scale(1)' },
-                            '75%': { transform: 'scale(1.1)' },
-                        },
-                        fadeIn: {
-                            '0%': { opacity: '0', transform: 'translateY(20px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+    <script src="../js/tailwind-config.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/estilos.css">
     <title>Para el amor de mi vida - Música</title>
-
-    <style>
-        * { -webkit-tap-highlight-color: transparent; }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-        body { font-family: 'Montserrat', sans-serif; }
-        h1, h2, h3, .font-playfair { font-family: 'Playfair Display', serif; }
-        
-        .glass-panel {
-            background: rgba(17, 24, 39, 0.5);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(236, 72, 153, 0.3);
-            box-shadow: 0 8px 32px rgba(236, 72, 153, 0.1);
-        }
-
-        .hearts-container {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        }
-        .floating-heart {
-            position: absolute;
-            color: #ec4899;
-            opacity: 0;
-            animation: floatUp linear forwards;
-        }
-        @keyframes floatUp {
-            0% { transform: translateY(110vh) scale(0.5) rotate(0deg); opacity: 0.5; }
-            50% { opacity: 0.3; }
-            100% { transform: translateY(-10vh) scale(1.2) rotate(45deg); opacity: 0; }
-        }
-        @keyframes floatNote {
-            0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 1; }
-            50% { transform: translateY(-50px) scale(1.2) rotate(15deg); opacity: 0.8; }
-            100% { transform: translateY(-100px) scale(1) rotate(-15deg); opacity: 0; }
-        }
-        
-        /* Audio player custom dark styles (WebKit) */
-        audio::-webkit-media-controls-panel {
-            background-color: rgba(31, 41, 55, 0.8);
-        }
-        audio::-webkit-media-controls-current-time-display,
-        audio::-webkit-media-controls-time-remaining-display,
-        audio::-webkit-media-controls-play-button,
-        audio::-webkit-media-controls-timeline,
-        audio::-webkit-media-controls-volume-slider {
-            filter: invert(100%) hue-rotate(180deg);
-        }
-    </style>
 </head>
 
-<body class="bg-gradient-to-br from-gray-900 via-black to-gray-900 text-gray-200 min-h-screen relative overflow-x-hidden selection:bg-brand-pink selection:text-white">
+<body class="text-gray-200 min-h-screen relative overflow-x-hidden selection:bg-brand-pink selection:text-white pb-28">
 
     <div class="hearts-container" id="hearts-container"></div>
 
-    <header class="sticky top-0 z-50 transition-all duration-300 bg-gray-900/80 backdrop-blur-md shadow-lg border-b border-brand-pink/30 shadow-brand-pink/10">
-        <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
-            <div class="flex flex-col sm:flex-row justify-between items-center py-3 sm:py-0 sm:h-20 gap-3 sm:gap-0">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 transition-all duration-300 bg-gray-950/80 backdrop-blur-lg shadow-lg border-b border-brand-pink/30 shadow-brand-pink/10">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row justify-between items-center py-2.5 sm:py-0 sm:h-20 gap-2 sm:gap-0">
                 <a href="../index.html" class="flex items-center group">
-                    <img src="../imagenes/NATALI_LOGO.png" alt="Logo" class="h-10 sm:h-12 w-auto transform transition-transform duration-500 group-hover:scale-105">
+                    <img src="../imagenes/NATALI_LOGO.png" alt="Logo Natali" class="h-9 sm:h-12 w-auto transform transition-transform duration-500 group-hover:scale-105">
                 </a>
                 <nav class="w-full sm:w-auto overflow-x-auto no-scrollbar">
-                    <ul class="flex justify-center gap-4 sm:gap-8 font-playfair font-semibold text-gray-300 text-[14px] sm:text-lg tracking-wide px-2 py-1">
-                        <li><a class="relative py-1 sm:py-2 whitespace-nowrap text-brand-rose after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-brand-rose" href="musica.html">Música</a></li>
-                        <li><a class="relative py-1 sm:py-2 whitespace-nowrap transition-colors hover:text-brand-rose after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-rose after:transition-all after:duration-300 hover:after:w-full" href="fotos.html">Fotos</a></li>
-                        <li><a class="relative py-1 sm:py-2 whitespace-nowrap transition-colors hover:text-brand-rose after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-rose after:transition-all after:duration-300 hover:after:w-full" href="nosotros.html">Nosotros</a></li>
-                        <li><a class="relative py-1 sm:py-2 whitespace-nowrap transition-colors hover:text-brand-rose after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-rose after:transition-all after:duration-300 hover:after:w-full" href="video.html">Videos</a></li>
+                    <ul class="flex justify-center gap-2 sm:gap-6 font-playfair font-semibold text-gray-300 text-[13px] sm:text-base tracking-wide px-1 py-0.5">
+                        <li><a class="inline-flex items-center px-3 py-1.5 rounded-full whitespace-nowrap transition-colors hover:text-brand-rose hover:bg-white/5" href="../index.html">Inicio</a></li>
+                        <li><a class="inline-flex items-center px-3 py-1.5 rounded-full whitespace-nowrap bg-brand-pink/20 text-brand-rose border border-brand-pink/40" href="musica.html">Música</a></li>
+                        <li><a class="inline-flex items-center px-3 py-1.5 rounded-full whitespace-nowrap transition-colors hover:text-brand-rose hover:bg-white/5" href="fotos.html">Fotos</a></li>
+                        <li><a class="inline-flex items-center px-3 py-1.5 rounded-full whitespace-nowrap transition-colors hover:text-brand-rose hover:bg-white/5" href="nosotros.html">Nosotros</a></li>
+                        <li><a class="inline-flex items-center px-3 py-1.5 rounded-full whitespace-nowrap transition-colors hover:text-brand-rose hover:bg-white/5" href="video.html">Videos</a></li>
                     </ul>
                 </nav>
             </div>
         </div>
     </header>
 
-    <main class="relative z-10 container mx-auto px-4 py-12">
-        <div class="flex justify-center items-center gap-4 mb-8 opacity-0 animate-fade-in">
-            <h1 class="font-playfair font-black text-4xl md:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-brand-rose via-brand-pink to-brand-dark drop-shadow-[0_0_15px_rgba(236,72,153,0.3)]">Música</h1>
-            <svg class="text-brand-pink animate-heartbeat" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 14 14">
+    <main class="relative z-10 container mx-auto px-4 pt-6 pb-12 sm:py-12 max-w-6xl">
+        <!-- Encabezado -->
+        <div class="flex justify-center items-center gap-3 mb-6 opacity-0 animate-fade-in">
+            <h1 class="font-playfair font-black text-3xl sm:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-brand-rose via-brand-pink to-brand-dark drop-shadow-[0_0_15px_rgba(236,72,153,0.3)]">
+                Nuestra Playlist
+            </h1>
+            <svg class="text-brand-pink animate-heartbeat w-8 h-8 sm:w-10 sm:h-10" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14">
                 <path fill="currentColor" fill-rule="evenodd" d="M5.351 1.07C5.768.653 6.348.469 7 .469s1.232.184 1.649.601c.416.417.601.997.601 1.649s-.185 1.231-.6 1.648c-.417.417-.997.602-1.649.602s-1.232-.185-1.649-.602c-.416-.416-.601-.996-.601-1.648s.185-1.232.601-1.649m1.65 5.988c-.507-.48-1.153-.983-1.846-1.246c-.39-.148-.806-.224-1.224-.169c-.421.056-.829.244-1.201.598c-.628.596-.786 1.345-.647 2.108c.137.752.562 1.522 1.104 2.216a9.7 9.7 0 0 0 1.888 1.82c.661.48 1.338.83 1.885.92a.3.3 0 0 0 .08 0c.547-.09 1.225-.44 1.885-.92a9.7 9.7 0 0 0 1.889-1.82c.542-.694.966-1.464 1.103-2.216c.14-.763-.018-1.512-.646-2.108c-.373-.354-.78-.542-1.202-.598c-.417-.055-.833.02-1.224.17c-.692.262-1.339.765-1.845 1.245" clip-rule="evenodd"/>
             </svg>
         </div>
-        
-        <div class="glass-panel rounded-2xl p-6 text-center max-w-4xl mx-auto mb-16 opacity-0 animate-fade-in" style="animation-delay: 0.2s;">
-            <p class="text-gray-300 font-light text-xl md:text-2xl font-playfair italic">"Pondré algunas canciones que me recuerdan a ti, y no te lo dije, aún hay más así lo actualizaré <span class="text-brand-pink">&lt;3</span>"</p>
+
+        <div class="glass-panel rounded-2xl p-5 sm:p-6 text-center max-w-3xl mx-auto mb-8 opacity-0 animate-fade-in" style="animation-delay: 0.15s;">
+            <p class="text-gray-300 font-light text-base sm:text-xl font-playfair italic">
+                "Pondré algunas canciones que me recuerdan a ti, y no te lo dije, aún hay más así lo actualizaré <span class="text-brand-pink">&lt;3</span>"
+            </p>
         </div>
-        
-        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 place-items-center opacity-0 animate-fade-in" style="animation-delay: 0.4s;">
-            
-            <div class="w-full max-w-xl bg-gray-800/40 rounded-2xl shadow-lg border border-brand-pink/20 hover:border-brand-pink/50 hover:shadow-[0_0_20px_rgba(236,72,153,0.2)] p-6 flex justify-center items-center transition-all duration-300">
-                <audio class="w-full" controls src="../Musica/Morat - Punto y Aparte [Letra].MP3"></audio>
-            </div>
-            <div class="w-full max-w-xl glass-panel rounded-2xl p-8 hover:scale-[1.02] transition-all duration-300">
-                <p class="text-gray-300 text-justify leading-relaxed">"Esta canción la escuchaba cuando no estaba contigo, de la nada me aparecio en recomendados en YouTube, quizas ya la hagas escuchado antes, pero para mi significo mucho, de verdad queria estar contigo, solo queria que regresaras y nunca volver a soltarte"</p>
-            </div>
-            
-            <div class="w-full max-w-xl bg-gray-800/40 rounded-2xl shadow-lg border border-brand-pink/20 hover:border-brand-pink/50 hover:shadow-[0_0_20px_rgba(236,72,153,0.2)] p-6 flex justify-center items-center transition-all duration-300">
-                <audio class="w-full" controls src="../Musica/Acuérdate De Mí - Morat.mp3"></audio>
-            </div>
-            <div class="w-full max-w-xl glass-panel rounded-2xl p-8 hover:scale-[1.02] transition-all duration-300">
-                <p class="text-gray-300 text-justify leading-relaxed">"Esta canción la escuchaba cuando no estaba contigo, de la nada me aparecio en recomendados en YouTube, quizas ya la hayas escuchado antes, pero para mi significo mucho, de verdad queria estar contigo, solo queria que regresaras y nunca volver a soltarte"</p>
-            </div>
-            
-            <div class="w-full max-w-xl bg-gray-800/40 rounded-2xl shadow-lg border border-brand-pink/20 hover:border-brand-pink/50 hover:shadow-[0_0_20px_rgba(236,72,153,0.2)] p-6 flex justify-center items-center transition-all duration-300">
-                <audio class="w-full" controls src="../Musica/Alaska y Dinarama - Ni Tú Ni Nadie.MP3"></audio>
-            </div>
-            <div class="w-full max-w-xl glass-panel rounded-2xl p-8 hover:scale-[1.02] transition-all duration-300">
-                <p class="text-gray-300 text-justify leading-relaxed">"Esta canción la escuche cuando estabamos por cumplir un año juntos y pensaba en que hubiera pasado si no te hubiera dicho nada, si solo fueramos amigos, pero entendi que no podia ser solo tu amigo, tu eras la culpable de enamorarme y nada podia cambiarlo"</p>
-            </div>
-            
-            <div class="w-full max-w-xl bg-gray-800/40 rounded-2xl shadow-lg border border-brand-pink/20 hover:border-brand-pink/50 hover:shadow-[0_0_20px_rgba(236,72,153,0.2)] p-6 flex justify-center items-center transition-all duration-300">
-                <audio class="w-full" controls src="../Musica/Los Lugares Donde Irás - Hey Kid, Malmö.MP3"></audio>
-            </div>
-            <div class="w-full max-w-xl glass-panel rounded-2xl p-8 hover:scale-[1.02] transition-all duration-300">
-                <p class="text-gray-300 text-justify leading-relaxed">"Me aparecio de la nada cuando no estabamos, queria mucho que volvieras de nuevo, aunque sabia que lo mejor era que nunca mas me vuelvas a hablar, pero en el fondo de mi corazon queria que volvieras, queria volver a abrazarte y abrazarte"</p>
-            </div>
-            
-            <div class="w-full max-w-xl bg-gray-800/40 rounded-2xl shadow-lg border border-brand-pink/20 hover:border-brand-pink/50 hover:shadow-[0_0_20px_rgba(236,72,153,0.2)] p-6 flex justify-center items-center transition-all duration-300">
-                <audio class="w-full" controls src="../Musica/Eres Tú- Prince Royce.MP3"></audio>
-            </div>
-            <div class="w-full max-w-xl glass-panel rounded-2xl p-8 hover:scale-[1.02] transition-all duration-300">
-                <p class="text-gray-300 text-justify leading-relaxed">"Me parece que te la dedique anteriormente no sé si lo recuerdes, pero solo quiero decirte que 'Eres Tú' la persona con la que quiero estar el resto de mi vida, quiero que seas tu eres el amor de mi vida"</p>
-            </div>
-            
-            <div class="w-full max-w-xl bg-gray-800/40 rounded-2xl shadow-lg border border-brand-pink/20 hover:border-brand-pink/50 hover:shadow-[0_0_20px_rgba(236,72,153,0.2)] p-6 flex justify-center items-center transition-all duration-300">
-                <audio class="w-full" controls src="../Musica/Anna Carina - Amándote.MP3"></audio>
-            </div>
-            <div class="w-full max-w-xl glass-panel rounded-2xl p-8 hover:scale-[1.02] transition-all duration-300">
-                <p class="text-gray-300 text-justify leading-relaxed">"No se como llegue a escuchar esta cancion justo cuando eramos mejores amigos y eramos mejores amigos, nunca te lo dedique y así, pero de verdad me mataba por dentro estar enamorado así de ti y no decirte nada, no decirte lo que sentía, cuando salia contigo y actuar como si fuera solo tu mejor amigo cuando todo lo que queria era estar contigo"</p>
-            </div>
 
-            <!-- Skipping intermediate duplicates... Adding the remaining content styled -->
-            
-            <div class="w-full max-w-xl bg-gray-800/40 rounded-2xl shadow-lg border border-brand-pink/20 hover:border-brand-pink/50 hover:shadow-[0_0_20px_rgba(236,72,153,0.2)] p-6 flex justify-center items-center transition-all duration-300">
-                <audio class="w-full" controls src="../Musica/Pablo Alborán - Saturno (LetraLyrics).MP3"></audio>
+        <!-- Barra de búsqueda, filtros y reproducción continua -->
+        <div class="glass-panel rounded-2xl p-4 mb-8 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between opacity-0 animate-fade-in" style="animation-delay: 0.25s;">
+            <div class="relative flex-1">
+                <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                <input id="music-search" type="search" placeholder="Buscar canción, artista o recuerdo..." class="w-full bg-gray-950/70 border border-brand-pink/30 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-brand-pink">
             </div>
-            <div class="w-full max-w-xl glass-panel rounded-2xl p-8 hover:scale-[1.02] transition-all duration-300">
-                <p class="text-gray-300 text-justify leading-relaxed">"No tengo palabras para describir esta canción, simplemente es la canción que escuche antes de dormir el día que soñe contigo de esa manera, tu me la mandaste, y para mi la canción con la que inicio TODO"</p>
-            </div>
-
-            <div class="w-full max-w-xl bg-gray-800/40 rounded-2xl shadow-lg border border-brand-pink/20 hover:border-brand-pink/50 hover:shadow-[0_0_20px_rgba(236,72,153,0.2)] p-6 flex justify-center items-center transition-all duration-300">
-                <audio class="w-full" controls src="../Musica/Aitana - Vas a Quedarte.MP3"></audio>
-            </div>
-            <div class="w-full max-w-xl glass-panel rounded-2xl p-8 hover:scale-[1.02] transition-all duration-300">
-                <p class="text-gray-300 text-justify leading-relaxed">"Me aparecio poco tiempo despues de terminar, queria decirte tantas cosas pero estaba tan dolido, queria que me explicaras que estaba haciendo mal y cambiar, aunque siemrpe sonaba en mi cabeza que tu te habias desenamorado de mi, no quiero perderte y trato de mejorar cada día para ser alguien mejor, ahora me siento tan feliz contigo, ahora es diferente, pero es mucho mas bonito que antes, quiero que te quedes siempre conmigo"</p>
-            </div>
-
-            <div class="w-full max-w-xl bg-gray-800/40 rounded-2xl shadow-lg border border-brand-pink/20 hover:border-brand-pink/50 hover:shadow-[0_0_20px_rgba(236,72,153,0.2)] p-6 flex justify-center items-center transition-all duration-300">
-                <audio class="w-full" controls src="../Musica/Tiroteo  Culpa Mía - Marc Seguí (Remix) ft. Rauw Alejandro y Pol Granch (Letra).MP3"></audio>
-            </div>
-            <div class="w-full max-w-xl glass-panel rounded-2xl p-8 hover:scale-[1.02] transition-all duration-300">
-                <p class="text-gray-300 text-justify leading-relaxed">"La escuche de casualidad en Spotify, justo cuando recien iniciabamos, se convirtiendo en la canción perfecta para recordarte y cuando no estabamos juntos dolia solo de escucharlo, aunque tenía tantos recuerdos bonitos tuyos con esa canción, era la canción que repetia una y otra vez cuando nos desvelabamos y la que escuchamos cuando saliamos por los cerros y no importaba el frio, solo estar los dos juntos"</p>
-            </div>
-
-            <div class="w-full max-w-xl bg-gray-800/40 rounded-2xl shadow-lg border border-brand-pink/20 hover:border-brand-pink/50 hover:shadow-[0_0_20px_rgba(236,72,153,0.2)] p-6 flex justify-center items-center transition-all duration-300">
-                <audio class="w-full" controls src="../Musica/La La Love You – El fin del mundo feat. Olaya Axolotes Mexicanos.MP3"></audio>
-            </div>
-            <div class="w-full max-w-xl glass-panel rounded-2xl p-8 hover:scale-[1.02] transition-all duration-300">
-                <p class="text-gray-300 text-justify leading-relaxed">"Quedara como la canción que escuchamos cuando nos volvimos a ver, una canción que me recordara dos semanas que nos veiamos casi a diario, donde entendi que no podía estar lejos de ti, que queria estar siempre contigo y aunque ya no se pudo despues por que ambos estabamos ocupados, volvi a verte luego de tiempo, pero ya eso es parte de otra canción"</p>
-            </div>
-
-            <div class="w-full max-w-xl bg-gray-800/40 rounded-2xl shadow-lg border border-brand-pink/20 hover:border-brand-pink/50 hover:shadow-[0_0_20px_rgba(236,72,153,0.2)] p-6 flex justify-center items-center transition-all duration-300">
-                <audio class="w-full" controls src="../Musica/Abraham Mateo, Ana Mena - Quiero Decirte (Official Video).MP3"></audio>
-            </div>
-            <div class="w-full max-w-xl glass-panel rounded-2xl p-8 hover:scale-[1.02] transition-all duration-300">
-                <p class="text-gray-300 text-justify leading-relaxed">"Te confieso algo, puede que el viernes ultimo haya sido el mejor día de mi vida, me puse nervioso por verte despues de tanto tiempo, se sintio muy diferente estar contigo, pero fue bonito, con una canción que ambos escuchamos justo ese día; ya son más de cuatro años y se sintio tan distinto besarte escuchando esta canción, como si fuera la primera vez"</p>
-            </div>
-            
-            <div class="w-full max-w-xl bg-gray-800/40 rounded-2xl shadow-lg border border-brand-pink/20 hover:border-brand-pink/50 hover:shadow-[0_0_20px_rgba(236,72,153,0.2)] p-6 flex justify-center items-center transition-all duration-300">
-                <audio class="w-full" controls src="../Musica/Rusherking_ Maria Becerra - ANTES DE TI(MP3_160K).mp3"></audio>
-            </div>
-            <div class="w-full max-w-xl glass-panel rounded-2xl p-8 hover:scale-[1.02] transition-all duration-300">
-                <p class="text-gray-300 text-justify leading-relaxed">"Escuchar esto me hace volver a cuando recién estabamos juntos, eramos unos niños pero nos amabamos mucho, a las salidas nocturnas, los paseos por los cerros, una relación a escondidas, con el miedo constante de que nos descubrieran pero aun así una relación en donde pasamos tantas cosas y seguimos juntos, ya mas de cuatro y sigo enamorado de la misma niña de la que creía que era un amor imposible"</p>
-            </div>
-
-            <div class="w-full max-w-xl bg-gray-800/40 rounded-2xl shadow-lg border border-brand-pink/20 hover:border-brand-pink/50 hover:shadow-[0_0_20px_rgba(236,72,153,0.2)] p-6 flex justify-center items-center transition-all duration-300">
-                <audio class="w-full" controls src="../Musica/Prince Royce - Memorias (Audio)(MP3_160K).mp3"></audio>
-            </div>
-            <div class="w-full max-w-xl glass-panel rounded-2xl p-8 hover:scale-[1.02] transition-all duration-300">
-                <p class="text-gray-300 text-justify leading-relaxed">"Te conte que tenia un word donde tengo varias canciones que te iba a dedicar y no lo hice, y muchas otras que me hacian recordarte cuando no estabamos, esta era una de ella, aveces cuando te extrañaba agarraba una almohada o doblaba una manta y la abrazaba pensando que eras tu y solo así podía dormir...volver a verte, volver a besarte aunque sea una ultima vez y recordar lo feliz que me hiciste, un ultimo abrazo tuyo..."</p>
-            </div>
-
-            <div class="w-full max-w-xl bg-gray-800/40 rounded-2xl shadow-lg border border-brand-pink/20 hover:border-brand-pink/50 hover:shadow-[0_0_20px_rgba(236,72,153,0.2)] p-6 flex justify-center items-center transition-all duration-300">
-                <audio class="w-full" controls src="../Musica/Prince Royce - Primera Vez (audio)(MP3_160K).mp3"></audio>
-            </div>
-            <div class="w-full max-w-xl glass-panel rounded-2xl p-8 hover:scale-[1.02] transition-all duration-300">
-                <p class="text-gray-300 text-justify leading-relaxed">"Eres la primera persona de la que me enamoré, mi primer amor, la única chica que me puso nervioso, la única chica que me hiso sentirme pésimo cuando me dijo que tenía enamorado... eres mi primer y unico amor, la unica persona a la que he amado y sigo amando, estoy 100% seguro de que quiero estar a tu lado, no porque dependa emocionalmente de ti, sino porque yo quiero estar contigo y lo quiero estar por siempre"</p>
-            </div>
-
-            <div class="w-full max-w-xl bg-gray-800/40 rounded-2xl shadow-lg border border-brand-pink/20 hover:border-brand-pink/50 hover:shadow-[0_0_20px_rgba(236,72,153,0.2)] p-6 flex justify-center items-center transition-all duration-300">
-                <audio class="w-full" controls src="../Musica/Tommy Portugal - Una noche __ Letra(MP3_160K).mp3"></audio>
-            </div>
-            <div class="w-full max-w-xl glass-panel rounded-2xl p-8 hover:scale-[1.02] transition-all duration-300">
-                <p class="text-gray-300 text-justify leading-relaxed">"Ya llore con la canción anterior, no queria que terminara así, sino con algo mas alegre, no se como volvi a ver videos antiguos de AFHS, pero me gusto la canción y cuando la escuche me hizo recordar a ti, a mi niña preciosa y monicha que tengo a mi lado"</p>
+            <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2">
+                <div class="flex gap-1.5" id="music-filters">
+                    <button type="button" data-filter="all" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-brand-pink text-white transition-all">Todas (22)</button>
+                    <button type="button" data-filter="dedicatorias" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-gray-900/70 text-gray-300 border border-brand-pink/30 transition-all">Para Ti</button>
+                    <button type="button" data-filter="secretas" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-gray-900/70 text-gray-300 border border-brand-pink/30 transition-all">Secretas</button>
+                </div>
+                <label class="inline-flex items-center gap-1.5 text-xs text-gray-300 cursor-pointer select-none pl-1">
+                    <input id="autoplay-toggle" type="checkbox" checked class="accent-pink-500 w-4 h-4 rounded">
+                    <span>Continuo</span>
+                </label>
             </div>
         </div>
 
-        <div class="mt-16 glass-panel rounded-2xl p-8 max-w-4xl mx-auto mb-10 text-center relative border-brand-pink/30 shadow-[0_0_15px_rgba(236,72,153,0.1)]">
-            <h3 class="font-script text-3xl text-brand-rose mb-4">Notas Secretas</h3>
-            <p class="text-gray-300 text-lg md:text-xl font-light italic leading-relaxed">"En mi lista habia una parte de canciones que según yo nunca te las iba a dedicar, pero que me recordaban a ti; creo que es momento de dedicartelos y explicar en parte porque nunca te las iba a dedicar... Escribo codigo mientras te enamoro un poquito más"</p>
-        </div>
-
-        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 place-items-center">
-            
-            <div class="w-full max-w-xl bg-gray-800/40 rounded-2xl shadow-lg border border-brand-pink/20 hover:border-brand-pink/50 hover:shadow-[0_0_20px_rgba(236,72,153,0.2)] p-6 flex justify-center items-center transition-all duration-300">
-                <audio class="w-full" controls src="../Musica/Sebastian Yatra - Cristina (Letra)(MP3_160K).mp3"></audio>
-            </div>
-            <div class="w-full max-w-xl glass-panel rounded-2xl p-8 hover:scale-[1.02] transition-all duration-300">
-                <p class="text-gray-300 text-justify leading-relaxed">"Mientras estaba en el colegio, me quitaron mi celular, en ese tiempo queria escuchar música a diario... Descubri esta canción en medio de tantas y fue la unica con la que me imaginaba ser feliz a lado de alguien especial. Creeme que significo mucho y no pense que la dedicaria a alguien, aquel Jhonatan de ese tiempo que no creia en el amor."</p>
-            </div>
-            
-            <div class="w-full max-w-xl bg-gray-800/40 rounded-2xl shadow-lg border border-brand-pink/20 hover:border-brand-pink/50 hover:shadow-[0_0_20px_rgba(236,72,153,0.2)] p-6 flex justify-center items-center transition-all duration-300">
-                <audio class="w-full" controls src="../Musica/La soledad - Laura.mp3"></audio>
-            </div>
-            <div class="w-full max-w-xl glass-panel rounded-2xl p-8 hover:scale-[1.02] transition-all duration-300">
-                <p class="text-gray-300 text-justify leading-relaxed">"Escuchar esto me recuerda a todas las veces que fui a verte y me regresaba a mi cuarto... La vida se siente tan diferente volviendo de noche a mi cuarto despues de verte... a pesar de que haya pasado más de cuatro años, sigo sintiendome feliz tan solo de verte."</p>
-            </div>
-            
-            <div class="w-full max-w-xl bg-gray-800/40 rounded-2xl shadow-lg border border-brand-pink/20 hover:border-brand-pink/50 hover:shadow-[0_0_20px_rgba(236,72,153,0.2)] p-6 flex justify-center items-center transition-all duration-300">
-                <audio class="w-full" controls src="../Musica/Saiko - COSAS QUE NO TE DIJE - 432 hertz(MP3_160K).mp3"></audio>
-            </div>
-            <div class="w-full max-w-xl glass-panel rounded-2xl p-8 hover:scale-[1.02] transition-all duration-300">
-                <p class="text-gray-300 text-justify leading-relaxed">"La tenia en mi lista porque desde la primera vez que la escuche pense en ti... Dormir contigo, siempre dije que nunca lo haría sino con el amor de mi vida... fue de las mejores sensaciones que senti, dormir abrazando a la persona que amas."</p>
-            </div>
-
-            <div class="w-full max-w-xl bg-gray-800/40 rounded-2xl shadow-lg border border-brand-pink/20 hover:border-brand-pink/50 hover:shadow-[0_0_20px_rgba(236,72,153,0.2)] p-6 flex justify-center items-center transition-all duration-300">
-                <audio class="w-full" controls src="../Musica/Madonna [z9soRKxhBc0].mp3"></audio>
-            </div>
-            <div class="w-full max-w-xl glass-panel rounded-2xl p-8 hover:scale-[1.02] transition-all duration-300">
-                <p class="text-gray-300 text-justify leading-relaxed">"Tenia que ponerlo si o si, desde lo quite de la parte de NOSOTROS... de verdad quiero estar siempre contigo, quiero seguir mejorando como persona y esforzarme para darte todo lo que quieras, la canción de regreso de Mario y Dafnne y la canción con la que te recuerdo a diario"</p>
-            </div>
-
-            <div class="w-full max-w-xl bg-gray-800/40 rounded-2xl shadow-lg border border-brand-pink/20 hover:border-brand-pink/50 hover:shadow-[0_0_20px_rgba(236,72,153,0.2)] p-6 flex justify-center items-center transition-all duration-300">
-                <audio class="w-full" controls src="../Musica/La Amaré - Prince Royce.mp3"></audio>
-            </div>
-            <div class="w-full max-w-xl glass-panel rounded-2xl p-8 hover:scale-[1.02] transition-all duration-300">
-                <p class="text-gray-300 text-justify leading-relaxed">"Quiero que sepas que de verdad eres el amor de mi vida y la amoooo muchooooooo y pienso hacerlo por siempreeeeeee, quiero estar contigo por siempre, pero hagame caso que ya puedo estar sin saber de usted"</p>
-            </div>
-
-            <div class="w-full max-w-xl bg-gray-800/40 rounded-2xl shadow-lg border border-brand-pink/20 hover:border-brand-pink/50 hover:shadow-[0_0_20px_rgba(236,72,153,0.2)] p-6 flex justify-center items-center transition-all duration-300">
-                <audio class="w-full" controls src="../Musica/Prince Royce - Mi Habitación (Audio) [YEQd_hMkCro].mp3"></audio>
-            </div>
-            <div class="w-full max-w-xl glass-panel rounded-2xl p-8 hover:scale-[1.02] transition-all duration-300">
-                <p class="text-gray-300 text-justify leading-relaxed">"Sabes lo feo que es escuchar canciones triste cuando estas pasando lo mismo... sigo pensando y creyendo que eres el amor de mi vida a pesar de que talvez no vuelva a hablar contigo ni verte, ahora esta pagina se convitio en mi diario... te amooooooooooooo y muchas veces siento que ya no puedo seguir si tu no estas a mi lado"</p>
-            </div>
-        </div>  
+        <!-- Lista de canciones (renderizada dinámicamente con tarjetas estilo Spotify) -->
+        <div id="playlist-container" class="space-y-8"></div>
+        <p id="empty-music-msg" class="hidden text-center text-gray-400 py-12 font-playfair italic text-lg">
+            No encontré canciones con esa búsqueda 🎵
+        </p>
     </main>
 
-    <footer class="text-center py-10 mt-10 border-t border-brand-pink/30 bg-gray-900/60 backdrop-blur-md relative z-10 shadow-[0_-4px_15px_rgba(0,0,0,0.5)]">
-        <p class="font-playfair font-medium text-brand-pink text-lg mb-1">Hecho con todo el amor del mundo para ti</p>
-        <p class="text-gray-400 font-light text-sm tracking-widest uppercase">Mi vida entera.</p>
+    <footer class="text-center py-8 sm:py-10 mt-10 border-t border-brand-pink/30 bg-gray-950/70 backdrop-blur-md relative z-10 shadow-[0_-4px_15px_rgba(0,0,0,0.5)] px-4">
+        <p class="font-playfair font-medium text-brand-pink text-base sm:text-lg mb-1">Hecho con todo el amor del mundo para ti</p>
+        <p class="text-gray-400 font-light text-xs sm:text-sm tracking-widest uppercase">Mi vida entera.</p>
     </footer>
 
-    <script>
-        const container = document.getElementById('hearts-container');
-        const heartSymbols = ['💖', '💕', '💗', '💓', '🌸', '✨'];
-        
-        function createHeart() {
-            const heart = document.createElement('div');
-            heart.classList.add('floating-heart');
-            heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
-            heart.style.left = Math.random() * 100 + 'vw';
-            heart.style.animationDuration = Math.random() * 5 + 6 + 's';
-            heart.style.fontSize = Math.random() * 15 + 15 + 'px';
-            container.appendChild(heart);
-            setTimeout(() => heart.remove(), 12000); 
-        }
-
-        setInterval(createHeart, 600);
-        for(let i = 0; i < 8; i++) {
-            setTimeout(createHeart, i * 150);
-        }
-
-        // --- Interactividad Musical Premium ---
-        const audios = document.querySelectorAll('audio');
-        const emojisMusica = ['🎵', '🎶', '📻', '🎧', '🎸', '🎹', '💕'];
-        
-        // Indicador Global
-        const globalIndicator = document.createElement('div');
-        globalIndicator.className = 'fixed bottom-4 left-1/2 -translate-x-1/2 bg-gray-900/90 backdrop-blur-md border border-brand-pink/50 px-6 py-3 rounded-full shadow-[0_0_20px_rgba(236,72,153,0.4)] z-50 flex items-center gap-3 transition-all duration-500 transform translate-y-24 opacity-0 pointer-events-none';
-        globalIndicator.innerHTML = `
-            <div class="flex space-x-1 absolute -top-1 left-1/2 -translate-x-1/2">
-                <span class="w-1.5 h-3 bg-brand-pink rounded-full animate-[pulse_1s_ease-in-out_infinite]"></span>
-                <span class="w-1.5 h-4 bg-brand-rose rounded-full animate-[pulse_1.2s_ease-in-out_infinite_0.2s]"></span>
-                <span class="w-1.5 h-3 bg-brand-pink rounded-full animate-[pulse_0.8s_ease-in-out_infinite_0.4s]"></span>
+    <!-- Reproductor Global Sticky estilo Spotify -->
+    <div id="mini-player" class="fixed bottom-4 left-3 right-16 sm:left-1/2 sm:-translate-x-1/2 sm:w-[460px] sm:right-auto z-50 glass-panel rounded-2xl px-3.5 py-2.5 border border-brand-pink/50 shadow-[0_10px_35px_rgba(236,72,153,0.4)] transition-all duration-500 translate-y-28 opacity-0 pointer-events-none">
+        <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full overflow-hidden flex-shrink-0 border border-brand-pink/50 bg-black">
+                <img id="mini-vinyl" src="../imagenes/vinilo-spotify.jpg" alt="Vinilo" class="w-full h-full object-cover scale-[1.22] vinyl-disc">
             </div>
-            <svg class="w-5 h-5 text-brand-pink" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path></svg>
-            <span id="global-song-title" class="font-bold text-gray-200 text-sm max-w-[200px] sm:max-w-[300px] truncate">Escuchando...</span>
-        `;
-        document.body.appendChild(globalIndicator);
+            <div class="flex-1 min-w-0">
+                <p id="mini-title" class="text-xs sm:text-sm font-bold text-white truncate">Selecciona una canción</p>
+                <p id="mini-artist" class="text-[11px] text-brand-rose truncate">Artista</p>
+            </div>
+            <div class="flex items-center gap-1.5 flex-shrink-0">
+                <button id="mini-prev" type="button" aria-label="Anterior" class="w-9 h-9 rounded-full flex items-center justify-center text-gray-300 hover:text-white hover:bg-white/10 active:scale-90">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                </button>
+                <button id="mini-play" type="button" aria-label="Reproducir o pausar" class="w-10 h-10 rounded-full bg-gradient-to-r from-brand-pink to-brand-dark text-white flex items-center justify-center shadow-[0_0_15px_rgba(236,72,153,0.6)] active:scale-90">
+                    <svg id="mini-play-icon" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+                <button id="mini-next" type="button" aria-label="Siguiente" class="w-9 h-9 rounded-full flex items-center justify-center text-gray-300 hover:text-white hover:bg-white/10 active:scale-90">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="w-full h-1 bg-white/10 rounded-full mt-2 overflow-hidden">
+            <div id="mini-progress" class="h-full bg-gradient-to-r from-brand-pink to-brand-rose w-0 transition-all duration-150"></div>
+        </div>
+    </div>
 
-        audios.forEach(audio => {
-            // Setup dinámico de Cover y Título
-            const filenameRaw = audio.src.split('/').pop();
-            const filename = decodeURIComponent(filenameRaw.replace(/\.[^/.]+$/, ""));
-            
-            // Limpieza de nombre
-            let cleanName = filename.replace(/\[.*?\]|\(.*?\)/g, '')
-                                  .replace(/_Letra|Letra|Audio|Sub Español|Traducida|Official Video|MP3_160K|MP3|hertz|Remix|feat\..*|ft\..*|y Pol Granch/gi, '')
-                                  .replace(/_/g, ' ')
-                                  .replace(/–|- /g, '-')
-                                  .trim();
-            let artist = 'Artista';
-            let title = cleanName;
-            
-            if (filenameRaw.toLowerCase().includes('madonna')) {
-                artist = 'Artista';
-                title = 'Madonna';
-            } else if (cleanName.includes('-')) {
-                const parts = cleanName.split('-');
-                
-                // Excepciones donde sabemos que el usuario puso primero la canción
-                const songArtistPattern = ["acuérdate de mí", "eres tú", "la soledad", "la amaré", "los lugares donde irás", "tiroteo"];
-                
-                let isSongFirst = false;
-                for(let pattern of songArtistPattern) {
-                    if (parts[0].toLowerCase().includes(pattern)) {
-                        isSongFirst = true;
-                        break;
-                    }
-                }
-                
-                if (isSongFirst) {
-                    title = parts[0].trim();
-                    artist = parts.slice(1).join('-').trim();
-                } else {
-                    artist = parts[0].trim();
-                    title = parts.slice(1).join('-').trim();
-                }
-            } else {
-                title = cleanName;
+    <audio id="shared-audio" preload="metadata"></audio>
+
+    <script src="../js/comun.js"></script>
+    <script>
+        const tracks = [
+            {
+                section: 'dedicatorias',
+                title: 'Bésame',
+                artist: 'Canción Especial',
+                src: '../Musica/Besame.mp3',
+                note: 'Una de las primeras canciones que se me viene a la mente cuando pienso en ti, me gustan tus besos, me gustaron desde el primer beso que nos dimos y lo unico que quiero ahora es seguir besandote, aunque ahora estes lejos, pero sé que pronto podremos volver a vernos y podre darte los besos que no pude por estar lejos de mi.'
+            },
+            {
+                section: 'dedicatorias',
+                title: 'Punto y Aparte',
+                artist: 'Morat',
+                src: '../Musica/Morat - Punto y Aparte [Letra].MP3',
+                note: 'Esta canción la escuchaba cuando no estaba contigo, de la nada me apareció en recomendados en YouTube, quizás ya la hayas escuchado antes, pero para mí significó mucho, de verdad quería estar contigo, solo quería que regresaras y nunca volver a soltarte.'
+            },
+            {
+                section: 'dedicatorias',
+                title: 'Acuérdate De Mí',
+                artist: 'Morat',
+                src: '../Musica/Acuérdate De Mí - Morat.mp3',
+                note: 'Otra canción que escuchaba muchísimo cuando no estábamos juntos; cada frase me hacía pensar en ti y en cuánto deseaba volver a tenerte a mi lado para no soltarte jamás.'
+            },
+            {
+                section: 'dedicatorias',
+                title: 'Ni Tú Ni Nadie',
+                artist: 'Alaska y Dinarama',
+                src: '../Musica/Alaska y Dinarama - Ni Tú Ni Nadie.MP3',
+                note: 'Esta canción la escuché cuando estábamos por cumplir un año juntos y pensaba en qué hubiera pasado si no te hubiera dicho nada, si solo fuéramos amigos, pero entendí que no podía ser solo tu amigo, tú eras la culpable de enamorarme y nada podía cambiarlo.'
+            },
+            {
+                section: 'dedicatorias',
+                title: 'Los Lugares Donde Irás',
+                artist: 'Hey Kid, Malmö',
+                src: '../Musica/Los Lugares Donde Irás - Hey Kid, Malmö.MP3',
+                note: 'Me apareció de la nada cuando no estábamos, quería mucho que volvieras de nuevo, aunque sabía que lo mejor era que nunca más me vuelvas a hablar, pero en el fondo de mi corazón quería que volvieras, quería volver a abrazarte y abrazarte.'
+            },
+            {
+                section: 'dedicatorias',
+                title: 'Eres Tú',
+                artist: 'Prince Royce',
+                src: '../Musica/Eres Tú- Prince Royce.MP3',
+                note: 'Me parece que te la dediqué anteriormente no sé si lo recuerdes, pero solo quiero decirte que "Eres Tú" la persona con la que quiero estar el resto de mi vida, quiero que seas tú, eres el amor de mi vida.'
+            },
+            {
+                section: 'dedicatorias',
+                title: 'Amándote',
+                artist: 'Anna Carina',
+                src: '../Musica/Anna Carina - Amándote.MP3',
+                note: 'No sé cómo llegué a escuchar esta canción justo cuando éramos mejores amigos, nunca te la dediqué y así, pero de verdad me mataba por dentro estar enamorado así de ti y no decirte nada, cuando salía contigo y actuar como si fuera solo tu mejor amigo cuando todo lo que quería era estar contigo.'
+            },
+            {
+                section: 'dedicatorias',
+                title: 'Saturno',
+                artist: 'Pablo Alborán',
+                src: '../Musica/Pablo Alborán - Saturno (LetraLyrics).MP3',
+                note: 'No tengo palabras para describir esta canción, simplemente es la canción que escuché antes de dormir el día que soñé contigo de esa manera, tú me la mandaste, y para mí la canción con la que inició TODO.'
+            },
+            {
+                section: 'dedicatorias',
+                title: 'Vas a Quedarte',
+                artist: 'Aitana',
+                src: '../Musica/Aitana - Vas a Quedarte.MP3',
+                note: 'Me apareció poco tiempo después de terminar, quería decirte tantas cosas pero estaba tan dolido, quería que me explicaras qué estaba haciendo mal y cambiar, aunque siempre sonaba en mi cabeza que tú te habías desenamorado de mí; no quiero perderte y trato de mejorar cada día para ser alguien mejor, ahora me siento tan feliz contigo, ahora es diferente, pero es mucho más bonito que antes, quiero que te quedes siempre conmigo.'
+            },
+            {
+                section: 'dedicatorias',
+                title: 'Tiroteo (Remix)',
+                artist: 'Marc Seguí ft. Rauw Alejandro & Pol Granch',
+                src: '../Musica/Tiroteo  Culpa Mía - Marc Seguí (Remix) ft. Rauw Alejandro y Pol Granch (Letra).MP3',
+                note: 'La escuché de casualidad en Spotify, justo cuando recién iniciábamos, se convirtió en la canción perfecta para recordarte y cuando no estábamos juntos dolía solo de escucharla, aunque tenía tantos recuerdos bonitos tuyos con esa canción, era la canción que repetía una y otra vez cuando nos desvelábamos y la que escuchamos cuando salíamos por los cerros y no importaba el frío, solo estar los dos juntos.'
+            },
+            {
+                section: 'dedicatorias',
+                title: 'El Fin del Mundo',
+                artist: 'La La Love You ft. Olaya',
+                src: '../Musica/La La Love You – El fin del mundo feat. Olaya Axolotes Mexicanos.MP3',
+                note: 'Quedará como la canción que escuchamos cuando nos volvimos a ver, una canción que me recordará dos semanas que nos veíamos casi a diario, donde entendí que no podía estar lejos de ti, que quería estar siempre contigo y aunque ya no se pudo después porque ambos estábamos ocupados, volví a verte luego de tiempo, pero ya eso es parte de otra canción.'
+            },
+            {
+                section: 'dedicatorias',
+                title: 'Quiero Decirte',
+                artist: 'Abraham Mateo & Ana Mena',
+                src: '../Musica/Abraham Mateo, Ana Mena - Quiero Decirte (Official Video).MP3',
+                note: 'Te confieso algo, puede que el viernes último haya sido el mejor día de mi vida, me puse nervioso por verte después de tanto tiempo, se sintió muy diferente estar contigo, pero fue bonito, con una canción que ambos escuchamos justo ese día; ya son más de cuatro años y se sintió tan distinto besarte escuchando esta canción, como si fuera la primera vez.'
+            },
+            {
+                section: 'dedicatorias',
+                title: 'Antes de Ti',
+                artist: 'Rusherking & María Becerra',
+                src: '../Musica/Rusherking_ Maria Becerra - ANTES DE TI(MP3_160K).mp3',
+                note: 'Escuchar esto me hace volver a cuando recién estábamos juntos, éramos unos niños pero nos amábamos mucho, a las salidas nocturnas, los paseos por los cerros, una relación a escondidas, con el miedo constante de que nos descubrieran pero aun así una relación en donde pasamos tantas cosas y seguimos juntos, ya más de cuatro años y sigo enamorado de la misma niña de la que creía que era un amor imposible.'
+            },
+            {
+                section: 'dedicatorias',
+                title: 'Memorias',
+                artist: 'Prince Royce',
+                src: '../Musica/Prince Royce - Memorias (Audio)(MP3_160K).mp3',
+                note: 'Te conté que tenía un Word donde tengo varias canciones que te iba a dedicar y no lo hice, y muchas otras que me hacían recordarte cuando no estábamos, esta era una de ellas, a veces cuando te extrañaba agarraba una almohada o doblaba una manta y la abrazaba pensando que eras tú y solo así podía dormir... volver a verte, volver a besarte aunque sea una última vez y recordar lo feliz que me hiciste, un último abrazo tuyo...'
+            },
+            {
+                section: 'dedicatorias',
+                title: 'Primera Vez',
+                artist: 'Prince Royce',
+                src: '../Musica/Prince Royce - Primera Vez (audio)(MP3_160K).mp3',
+                note: 'Eres la primera persona de la que me enamoré, mi primer amor, la única chica que me puso nervioso, la única chica que me hizo sentirme pésimo cuando me dijo que tenía enamorado... eres mi primer y único amor, la única persona a la que he amado y sigo amando, estoy 100% seguro de que quiero estar a tu lado, no porque dependa emocionalmente de ti, sino porque yo quiero estar contigo y lo quiero estar por siempre.'
+            },
+            {
+                section: 'dedicatorias',
+                title: 'Una Noche',
+                artist: 'Tommy Portugal',
+                src: '../Musica/Tommy Portugal - Una noche __ Letra(MP3_160K).mp3',
+                note: 'Ya lloré con la canción anterior, no quería que terminara así, sino con algo más alegre, no sé cómo volví a ver videos antiguos de AFHS, pero me gustó la canción y cuando la escuché me hizo recordar a ti, a mi niña preciosa y monicha que tengo a mi lado.'
+            },
+            {
+                section: 'secretas',
+                title: 'Cristina',
+                artist: 'Sebastián Yatra',
+                src: '../Musica/Sebastian Yatra - Cristina (Letra)(MP3_160K).mp3',
+                note: 'Mientras estaba en el colegio, me quitaron mi celular, en ese tiempo quería escuchar música a diario... Descubrí esta canción en medio de tantas y fue la única con la que me imaginaba ser feliz al lado de alguien especial. Créeme que significó mucho y no pensé que la dedicaría a alguien, aquel Jhonatan de ese tiempo que no creía en el amor.'
+            },
+            {
+                section: 'secretas',
+                title: 'La Soledad',
+                artist: 'Laura',
+                src: '../Musica/La soledad - Laura.mp3',
+                note: 'Escuchar esto me recuerda a todas las veces que fui a verte y me regresaba a mi cuarto... La vida se siente tan diferente volviendo de noche a mi cuarto después de verte... a pesar de que haya pasado más de cuatro años, sigo sintiéndome feliz tan solo de verte.'
+            },
+            {
+                section: 'secretas',
+                title: 'Cosas Que No Te Dije',
+                artist: 'Saiko',
+                src: '../Musica/Saiko - COSAS QUE NO TE DIJE - 432 hertz(MP3_160K).mp3',
+                note: 'La tenía en mi lista porque desde la primera vez que la escuché pensé en ti... Dormir contigo, siempre dije que nunca lo haría sino con el amor de mi vida... fue de las mejores sensaciones que sentí, dormir abrazando a la persona que amas.'
+            },
+            {
+                section: 'secretas',
+                title: 'Madonna',
+                artist: 'Canción Especial',
+                src: '../Musica/Madonna [z9soRKxhBc0].mp3',
+                note: 'Tenía que ponerlo sí o sí, desde que lo quité de la parte de NOSOTROS... de verdad quiero estar siempre contigo, quiero seguir mejorando como persona y esforzarme para darte todo lo que quieras, la canción de regreso de Mario y Dafnne y la canción con la que te recuerdo a diario.'
+            },
+            {
+                section: 'secretas',
+                title: 'La Amaré',
+                artist: 'Prince Royce',
+                src: '../Musica/La Amaré - Prince Royce.mp3',
+                note: 'Quiero que sepas que de verdad eres el amor de mi vida y la amoooo muchooooooo y pienso hacerlo por siempreeeeeee, quiero estar contigo por siempre, pero hágame caso que ya no puedo estar sin saber de usted.'
+            },
+            {
+                section: 'secretas',
+                title: 'Mi Habitación',
+                artist: 'Prince Royce',
+                src: '../Musica/Prince Royce - Mi Habitación (Audio) [YEQd_hMkCro].mp3',
+                note: 'Sabes lo feo que es escuchar canciones tristes cuando estás pasando lo mismo... sigo pensando y creyendo que eres el amor de mi vida a pesar de que tal vez no vuelva a hablar contigo ni verte, ahora esta página se convirtió en mi diario... te amooooooooooooo y muchas veces siento que ya no puedo seguir si tú no estás a mi lado.'
             }
+        ];
 
-            // Crear UI wrapper
-            const uiWrapper = document.createElement('div');
-            uiWrapper.className = "flex items-center gap-4 w-full mb-4";
-            
-            const imgDiv = document.createElement('div');
-            imgDiv.className = "w-14 h-14 rounded-md overflow-hidden bg-gray-800 border border-brand-pink/30 flex-shrink-0 shadow-[0_0_10px_rgba(236,72,153,0.2)]";
-            // Usa el nombre raw para la imagen o recae en default
-            imgDiv.innerHTML = `<img src="../imagenes/portadas/${filenameRaw}.jpg" onerror="this.src='../imagenes/LogoTienda.png'; this.classList.add('opacity-70', 'p-2')" class="w-full h-full object-cover">`;
-            
-            const textDiv = document.createElement('div');
-            textDiv.className = "flex-1 overflow-hidden text-left";
-            textDiv.innerHTML = `<h3 class="font-bold text-gray-100 text-sm truncate" title="${title}">${title}</h3>
-                                 <p class="text-brand-pink text-xs truncate font-light">${artist}</p>`;
-                                 
-            uiWrapper.appendChild(imgDiv);
-            uiWrapper.appendChild(textDiv);
-            
-            const parent = audio.parentElement;
-            parent.classList.remove('justify-center');
-            parent.classList.add('flex-col', 'items-start', 'relative', 'overflow-hidden');
-            parent.insertBefore(uiWrapper, audio);
+        const audioEl = document.getElementById('shared-audio');
+        const playlistContainer = document.getElementById('playlist-container');
+        const emptyMsg = document.getElementById('empty-music-msg');
+        const searchInput = document.getElementById('music-search');
+        const autoplayToggle = document.getElementById('autoplay-toggle');
 
-            let noteInterval;
+        const miniPlayer = document.getElementById('mini-player');
+        const miniVinyl = document.getElementById('mini-vinyl');
+        const miniTitle = document.getElementById('mini-title');
+        const miniArtist = document.getElementById('mini-artist');
+        const miniPlayBtn = document.getElementById('mini-play');
+        const miniProgress = document.getElementById('mini-progress');
 
-            audio.addEventListener('play', () => {
-                // Global UI update
-                document.getElementById('global-song-title').innerText = title;
-                globalIndicator.classList.remove('translate-y-24', 'opacity-0');
-                
-                // Contenedor local luz
-                parent.classList.add('shadow-[0_0_40px_rgba(236,72,153,0.4)]', 'border-brand-pink');
-                
-                noteInterval = setInterval(() => {
-                    const note = document.createElement('div');
-                    note.innerText = emojisMusica[Math.floor(Math.random() * emojisMusica.length)];
-                    note.style.position = 'absolute';
-                    note.style.bottom = '20px';
-                    note.style.left = Math.random() * 80 + 10 + '%';
-                    note.style.fontSize = Math.random() * 10 + 15 + 'px'; // Tamaños variados
-                    note.style.animation = `floatNote ${Math.random() * 2 + 2}s ease-in forwards`;
-                    note.style.pointerEvents = 'none';
-                    note.style.zIndex = '20';
-                    note.style.textShadow = '0 0 10px rgba(236,72,153,0.8)';
-                    
-                    parent.appendChild(note);
+        let activeFilter = 'all';
+        let activeIndex = -1;
+        let isPlaying = false;
 
-                    setTimeout(() => { note.remove(); }, 3500); 
-                }, 400); 
-                
-                // Auto pause others
-                audios.forEach(other => {
-                    if(other !== audio && !other.paused) {
-                        other.pause();
-                    }
-                });
+        const PLAY_SVG = '<svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+        const PAUSE_SVG = '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+
+        function formatTime(sec) {
+            if (!isFinite(sec)) return '0:00';
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        function createTrackCard(track, index) {
+            const card = document.createElement('article');
+            card.dataset.index = index;
+            card.className = 'track-card glass-panel rounded-2xl p-4 sm:p-6 transition-all duration-300 border border-brand-pink/25 hover:border-brand-pink/60';
+            card.innerHTML = `
+                <div class="flex items-center gap-3.5 sm:gap-4">
+                    <div class="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden flex-shrink-0 border-2 border-brand-pink/40 bg-black shadow-[0_0_15px_rgba(236,72,153,0.25)]">
+                        <img src="../imagenes/vinilo-spotify.jpg" alt="Vinilo" class="track-vinyl w-full h-full object-cover scale-[1.22] vinyl-disc" loading="lazy">
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2 mb-0.5">
+                            <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full ${track.section === 'secretas' ? 'bg-purple-500/20 text-purple-300 border border-purple-400/30' : 'bg-brand-pink/20 text-brand-rose border border-brand-pink/30'}">
+                                ${track.section === 'secretas' ? 'Nota Secreta' : 'Para Ti'}
+                            </span>
+                        </div>
+                        <h3 class="font-playfair font-bold text-white text-base sm:text-lg truncate">${track.title}</h3>
+                        <p class="text-xs sm:text-sm text-brand-rose truncate">${track.artist}</p>
+                    </div>
+                    <button type="button" class="track-play-btn w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-r from-brand-pink to-brand-dark text-white flex items-center justify-center flex-shrink-0 shadow-[0_0_16px_rgba(236,72,153,0.45)] hover:scale-105 active:scale-95 transition-transform" aria-label="Reproducir ${track.title}">
+                        ${PLAY_SVG}
+                    </button>
+                </div>
+
+                <!-- Barra de progreso estilo Spotify -->
+                <div class="mt-4 flex items-center gap-2.5">
+                    <span class="track-current text-[11px] text-gray-400 tabular-nums w-9 text-right">0:00</span>
+                    <input type="range" min="0" max="100" value="0" step="0.1" class="track-seek spotify-range flex-1" aria-label="Progreso">
+                    <span class="track-duration text-[11px] text-gray-400 tabular-nums w-9">--:--</span>
+                </div>
+
+                <!-- Dedicatoria -->
+                <p class="mt-4 pt-3.5 border-t border-white/10 text-gray-300 text-sm sm:text-[15px] leading-relaxed text-left">
+                    "${track.note}"
+                </p>
+            `;
+
+            card.querySelector('.track-play-btn').addEventListener('click', () => toggleTrack(index));
+            const seek = card.querySelector('.track-seek');
+            seek.addEventListener('input', () => {
+                if (activeIndex === index && isFinite(audioEl.duration)) {
+                    audioEl.currentTime = (seek.value / 100) * audioEl.duration;
+                }
             });
 
-            const handleStop = () => {
-                clearInterval(noteInterval);
-                parent.classList.remove('shadow-[0_0_40px_rgba(236,72,153,0.4)]', 'border-brand-pink');
-                
-                // Hide global if no audio is playing
-                let isAnyPlaying = Array.from(audios).some(a => !a.paused);
-                if(!isAnyPlaying) {
-                    globalIndicator.classList.add('translate-y-24', 'opacity-0');
-                }
-            };
+            return card;
+        }
 
-            audio.addEventListener('pause', handleStop);
-            audio.addEventListener('ended', handleStop);
+        function renderPlaylist() {
+            const q = searchInput.value.trim().toLowerCase();
+            const filtered = tracks
+                .map((t, i) => ({ ...t, origIndex: i }))
+                .filter(t => (activeFilter === 'all' || t.section === activeFilter))
+                .filter(t => !q || t.title.toLowerCase().includes(q) || t.artist.toLowerCase().includes(q) || t.note.toLowerCase().includes(q));
+
+            playlistContainer.innerHTML = '';
+            if (filtered.length === 0) {
+                emptyMsg.classList.remove('hidden');
+                return;
+            }
+            emptyMsg.classList.add('hidden');
+
+            const dedicatorias = filtered.filter(t => t.section === 'dedicatorias');
+            const secretas = filtered.filter(t => t.section === 'secretas');
+
+            if (dedicatorias.length > 0) {
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6';
+                dedicatorias.forEach(t => grid.appendChild(createTrackCard(t, t.origIndex)));
+                playlistContainer.appendChild(grid);
+            }
+
+            if (secretas.length > 0) {
+                const banner = document.createElement('div');
+                banner.className = 'glass-panel rounded-2xl p-6 sm:p-8 text-center border-brand-pink/30';
+                banner.innerHTML = `
+                    <h2 class="font-script text-3xl sm:text-4xl text-brand-rose mb-3">Notas Secretas</h2>
+                    <p class="text-gray-300 text-sm sm:text-lg font-light italic leading-relaxed max-w-3xl mx-auto">
+                        "En mi lista había una parte de canciones que según yo nunca te las iba a dedicar, pero que me recordaban a ti; creo que es momento de dedicártelas y explicar en parte por qué nunca te las iba a dedicar... Escribo código mientras te enamoro un poquito más."
+                    </p>
+                `;
+                playlistContainer.appendChild(banner);
+
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6';
+                secretas.forEach(t => grid.appendChild(createTrackCard(t, t.origIndex)));
+                playlistContainer.appendChild(grid);
+            }
+
+            syncUIState();
+        }
+
+        function syncUIState() {
+            document.querySelectorAll('.track-card').forEach(card => {
+                const idx = Number(card.dataset.index);
+                const btn = card.querySelector('.track-play-btn');
+                const vinyl = card.querySelector('.track-vinyl');
+                const isCurrent = idx === activeIndex;
+
+                if (isCurrent && isPlaying) {
+                    card.classList.add('border-brand-pink', 'shadow-[0_0_30px_rgba(236,72,153,0.35)]');
+                    vinyl.classList.add('vinyl-spinning');
+                    btn.innerHTML = PAUSE_SVG;
+                } else if (isCurrent) {
+                    card.classList.add('border-brand-pink/70');
+                    card.classList.remove('shadow-[0_0_30px_rgba(236,72,153,0.35)]');
+                    vinyl.classList.remove('vinyl-spinning');
+                    btn.innerHTML = PLAY_SVG;
+                } else {
+                    card.classList.remove('border-brand-pink', 'border-brand-pink/70', 'shadow-[0_0_30px_rgba(236,72,153,0.35)]');
+                    vinyl.classList.remove('vinyl-spinning');
+                    btn.innerHTML = PLAY_SVG;
+                }
+            });
+
+            if (activeIndex >= 0) {
+                miniPlayer.classList.remove('translate-y-28', 'opacity-0', 'pointer-events-none');
+                miniTitle.innerText = tracks[activeIndex].title;
+                miniArtist.innerText = tracks[activeIndex].artist;
+                miniPlayBtn.innerHTML = isPlaying ? PAUSE_SVG : PLAY_SVG;
+                if (isPlaying) {
+                    miniVinyl.classList.add('vinyl-spinning');
+                } else {
+                    miniVinyl.classList.remove('vinyl-spinning');
+                }
+            }
+        }
+
+        function toggleTrack(index) {
+            if (activeIndex === index) {
+                if (audioEl.paused) {
+                    audioEl.play();
+                } else {
+                    audioEl.pause();
+                }
+                return;
+            }
+            activeIndex = index;
+            audioEl.src = tracks[index].src;
+            audioEl.play().catch(err => console.log('Audio error:', err));
+        }
+
+        audioEl.addEventListener('play', () => {
+            isPlaying = true;
+            syncUIState();
         });
+
+        audioEl.addEventListener('pause', () => {
+            isPlaying = false;
+            syncUIState();
+        });
+
+        audioEl.addEventListener('timeupdate', () => {
+            if (!isFinite(audioEl.duration) || activeIndex < 0) return;
+            const pct = (audioEl.currentTime / audioEl.duration) * 100;
+            miniProgress.style.width = pct + '%';
+
+            const activeCard = document.querySelector(`.track-card[data-index="${activeIndex}"]`);
+            if (activeCard) {
+                activeCard.querySelector('.track-seek').value = pct;
+                activeCard.querySelector('.track-current').innerText = formatTime(audioEl.currentTime);
+                activeCard.querySelector('.track-duration').innerText = formatTime(audioEl.duration);
+            }
+        });
+
+        audioEl.addEventListener('ended', () => {
+            if (autoplayToggle.checked && activeIndex >= 0) {
+                const next = (activeIndex + 1) % tracks.length;
+                toggleTrack(next);
+            } else {
+                isPlaying = false;
+                syncUIState();
+            }
+        });
+
+        miniPlayBtn.addEventListener('click', () => {
+            if (activeIndex < 0) toggleTrack(0);
+            else toggleTrack(activeIndex);
+        });
+        document.getElementById('mini-prev').addEventListener('click', () => {
+            const prev = activeIndex <= 0 ? tracks.length - 1 : activeIndex - 1;
+            toggleTrack(prev);
+        });
+        document.getElementById('mini-next').addEventListener('click', () => {
+            const next = (activeIndex + 1) % tracks.length;
+            toggleTrack(next);
+        });
+
+        document.querySelectorAll('.filter-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-pill').forEach(b => {
+                    b.className = 'filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-gray-900/70 text-gray-300 border border-brand-pink/30 transition-all';
+                });
+                btn.className = 'filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-brand-pink text-white transition-all';
+                activeFilter = btn.dataset.filter;
+                renderPlaylist();
+            });
+        });
+
+        searchInput.addEventListener('input', renderPlaylist);
+        renderPlaylist();
     </script>
 </body>
 </html>

@@ -1,0 +1,255 @@
+/* Estilos compartidos mobile-first - Para Natali */
+* {
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #07070c;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+h1, h2, h3, .font-playfair {
+    font-family: 'Playfair Display', serif;
+}
+
+.font-script {
+    font-family: 'Dancing Script', cursive;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Fondo aurora suave optimizado para móvil */
+.aurora-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -20;
+    overflow: hidden;
+    pointer-events: none;
+    background: radial-gradient(circle at 20% 15%, rgba(190, 24, 93, 0.16), transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.14), transparent 50%),
+                linear-gradient(135deg, #0b0d14 0%, #050508 55%, #110913 100%);
+}
+
+.aurora-orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(80px);
+    opacity: 0.35;
+    animation: auroraDrift 16s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+.aurora-orb-1 {
+    width: 280px;
+    height: 280px;
+    background: rgba(236, 72, 153, 0.35);
+    top: -60px;
+    left: -60px;
+}
+
+.aurora-orb-2 {
+    width: 320px;
+    height: 320px;
+    background: rgba(168, 85, 247, 0.22);
+    bottom: 5%;
+    right: -80px;
+    animation-delay: -6s;
+}
+
+@media (min-width: 640px) {
+    .aurora-orb-1 { width: 440px; height: 440px; }
+    .aurora-orb-2 { width: 500px; height: 500px; }
+}
+
+@keyframes auroraDrift {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(30px, 25px, 0) scale(1.12); }
+}
+
+/* Vidrio esmerilado premium */
+.glass-panel {
+    background: linear-gradient(145deg, rgba(24, 24, 37, 0.72), rgba(12, 14, 22, 0.78));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(236, 72, 153, 0.32);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Corazones flotantes de fondo */
+.hearts-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -10;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    opacity: 0;
+    animation: floatUp linear forwards;
+    will-change: transform, opacity;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(108vh) scale(0.55) rotate(0deg); opacity: 0.45; }
+    50% { opacity: 0.25; }
+    100% { transform: translateY(-12vh) scale(1.15) rotate(35deg); opacity: 0; }
+}
+
+/* Partículas al tocar/hacer clic */
+.tap-heart {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    font-size: 16px;
+    animation: tapBurst 0.9s ease-out forwards;
+    will-change: transform, opacity;
+}
+
+@keyframes tapBurst {
+    0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+    100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.25); opacity: 0; }
+}
+
+/* Scroll reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Vinilo Spotify giratorio */
+.vinyl-disc {
+    transition: transform 0.3s ease;
+    will-change: transform;
+}
+.vinyl-spinning {
+    animation: spinVinyl 4s linear infinite;
+}
+@keyframes spinVinyl {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Slider táctil estilo Spotify */
+input[type="range"].spotify-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.14);
+    outline: none;
+    cursor: pointer;
+}
+
+input[type="range"].spotify-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: #f472b6;
+    border: 2px solid #fff;
+    box-shadow: 0 0 10px rgba(236, 72, 153, 0.8);
+    transition: transform 0.15s ease;
+}
+
+input[type="range"].spotify-range:active::-webkit-slider-thumb {
+    transform: scale(1.25);
+}
+
+input[type="range"].spotify-range::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: #f472b6;
+    border: 2px solid #fff;
+    box-shadow: 0 0 10px rgba(236, 72, 153, 0.8);
+}
+
+/* Equalizer animado */
+.eq-bar {
+    display: inline-block;
+    width: 3px;
+    border-radius: 9999px;
+    background: linear-gradient(to top, #be185d, #f472b6);
+    animation: eqBounce 0.9s ease-in-out infinite alternate;
+}
+.eq-bar:nth-child(2) { animation-delay: 0.2s; }
+.eq-bar:nth-child(3) { animation-delay: 0.4s; }
+.eq-bar:nth-child(4) { animation-delay: 0.15s; }
+
+@keyframes eqBounce {
+    0% { height: 5px; }
+    100% { height: 18px; }
+}
+
+/* Polaroids en Nosotros */
+.polaroid {
+    background: linear-gradient(180deg, #1f2937 0%, #111827 100%);
+    padding: 12px 12px 44px 12px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+    position: relative;
+    border: 1px solid rgba(236, 72, 153, 0.25);
+    border-radius: 12px;
+}
+
+.polaroid img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+@media (min-width: 640px) {
+    .polaroid img { height: 300px; }
+    .polaroid:nth-child(even) { transform: rotate(2.5deg); }
+    .polaroid:nth-child(odd) { transform: rotate(-2.5deg); }
+    .polaroid:hover {
+        transform: scale(1.04) rotate(0deg);
+        box-shadow: 0 18px 38px rgba(236, 72, 153, 0.35);
+        border-color: rgba(236, 72, 153, 0.65);
+        z-index: 10;
+    }
+}
+
+.polaroid::after {
+    content: attr(data-caption);
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.35rem;
+    color: #f472b6;
+}
+
+/* Cursor máquina de escribir */
+.typing::after {
+    content: '|';
+    animation: blink 1s step-end infinite;
+    color: #f472b6;
+}
+@keyframes blink {
+    50% { opacity: 0; }
+}
